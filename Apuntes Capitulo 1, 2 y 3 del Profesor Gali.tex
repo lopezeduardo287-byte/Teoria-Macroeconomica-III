@@ -1,0 +1,3981 @@
+\documentclass{article}
+\usepackage{graphicx}% Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Apuntes de Macroeconomía III, Ecuaciones de Politica Monetaria, Inflación y Ciclos Económicos}
+\author{Eduardo López Rentería}
+\date{Diciembre, 2025}
+
+\begin{document}
+\maketitle
+
+\section{Introducción}
+El documento presenta los apuntes desarrollados en clase de Teoría Macroeconómica III, además de los desarrollos matematicos del libro \textit{Monetary Policy, Inflation and the Business Cycle} del Profesor Jordi Galí bajo el marco teórico de la Teoría Nuevo Keinesiana. 
+
+El enfoque Nuevo Keynesiano surge para explicar mejor cómo la política monetaria influye en la inflación, el empleo y la actividad económica. Su objetivo es entender el mecanismo de transmisión —cómo los cambios en tasas de interés afectan consumo, inversión y producción— y definir cómo deben actuar los bancos centrales para mantener estabilidad.
+
+Durante años predominó el marco de Ciclo Económico Real (RBC), basado en modelos DSGE con agentes racionales y mercados flexibles. Bajo ese enfoque, los ciclos son respuestas eficientes a choques reales (sobre todo tecnológicos), por lo que la política monetaria no tiene efectos relevantes sobre producción o empleo. Sin embargo, cuando estos modelos incorporaron dinero, siguieron prediciendo neutralidad monetaria y recomendando tasas nominales cercanas a cero, algo claramente distinto a lo que ocurre en la práctica 
+
+Frente a este conflicto entre teoría y evidencia, surgió el Nuevo Keynesianismo, que mantiene la estructura DSGE pero incorpora dos elementos clave: competencia monopolística y rigideces nominales en precios y salarios. Las empresas no ajustan precios continuamente y los salarios tampoco se modifican con facilidad. Por ello, cuando el banco central mueve la tasa nominal, la inflación esperada no responde de inmediato; así, la tasa real cambia y afecta demanda, producción y empleo. La política monetaria deja de ser neutral en el corto plazo.
+
+La evidencia empírica respalda estas fricciones: los precios suelen cambiar entre cada 8 y 11 meses y los salarios muestran fuerte resistencia a la baja. Además, estudios VAR muestran que un aumento en tasas genera caída del PIB con rezago y precios que responden lentamente, junto con una caída en la oferta monetaria (efecto liquidez), justo como predice el modelo Nuevo Keynesiano 
+
+En síntesis, este marco logra conciliar microfundamentos tipo RBC con resultados consistentes con la realidad: existen rigideces nominales, la política monetaria tiene efectos reales persistentes en el corto plazo, y los ciclos pueden ser ineficientes, lo que justifica la intervención del banco central. Esta combinación dio lugar a la llamada nueva síntesis neoclásica 
+
+
+\section{Modelo Monetario Clásico}
+El modelo presentado en este capitulo está enfocado en una economía monetaria clásica, que presenta competencia perfecta y precios totalmente flexibles en todos los mercados.
+\subsection{Hogares}
+Se supone que la economía está habitada por un gran número de hogares idénticos los cuales viven por muchos periodos $(t=0,1,2,\cdots)$ . El hogar representativo busca maximizar la función objetivo:
+
+\[
+E_0 \sum_{t=0}^{\infty} \beta^t U(C_t, N_t; Z_t) \tag{1}
+\]
+Donde \( C_t \) es la cantidad consumida del único bien disponible en la economía, \( N_t \) denota horas de trabajo o empleo, y \( Z_t \) es un desplazador exógeno de preferencias. El parámetro \( \beta \in (0, 1) \) es el factor de descuento; el cual si $\beta$ es cercano a 1 al hogar le importa más el futuro, si $\beta$ es cercano a 0 al hogar le importa más el presente. \( E_t(\cdot) \) es el operador de expectativas, condicional a la información en el tiempo \( t \). Se supone que la función de utilidad del período, \( U(C_t, N_t; Z_t) \), es continua y dos veces diferenciable. De modo que:
+\begin{itemize}
+    \item \( U_{c,t} = \frac{\partial U_t}{\partial C_t} > 0 \)
+    \item \( U_{cc,t} = \frac{\partial^2 U_t}{\partial C_t^2} \leq 0 \)
+    \item \( U_{n,t} = \frac{\partial U_t}{\partial N_t} \leq 0 \)
+    \item \( U_{nn,t} = \frac{\partial^2 U_t}{\partial N_t^2} \leq 0 \)
+\end{itemize}
+En palabras, se supone que la utilidad marginal del consumo \( U_{c,t} \) es positiva y no creciente (la utilidad aumenta con el consumo), mientras que la desutilidad marginal del trabajo, \(-U_{n,t}\), es positiva y no decreciente (la utilidad disminuye con el trabajo). Además, se supone que \( U_{cZ,t} = \frac{\partial^2 U_t}{\partial C_t \partial Z_t} > 0 \), es decir, un aumento en \( Z_t \) aumenta la utilidad marginal del consumo.
+La maximización de (1) está sujeta a una secuencia de restricciones de flujo presupuestario dadas por
+\[
+P_t C_t + Q_t B_t \leq B_{t-1} + W_t N_t + D_t \tag{2}
+\]
+Para \( t = 0, 1, 2, \ldots \). \( P_t \) es el precio del bien de consumo, \( W_t \) denota el salario nominal (por hora o por trabajador, dependiendo de la interpretación de \( N_t \)), y \( B_t \) representa la cantidad de bonos de descuento nominales a un período sin riesgo comprados en el período \( t \), y que vencen en el período \( t + 1 \). Cada bono paga una unidad de dinero al vencimiento, y su precio es \( Q_t \). Para simplificar la notación, el conjunto de activos negociables se restringe a esa deuda nominal a un período sin riesgo. Dado el supuesto de un hogar representativo, esto no tiene consecuencias para los resultados de equilibrio, ya que de todos modos no se negociarían activos en equilibrio. \( D_t \) representa dividendos, que devengan a los hogares en su condición de dueños de las empresas.
+En resumen, el lado izquierdo de la ecuación (2) expresa los usos del gasto y el lado derecho representa las fuentes de recursos.  
+Se supone que el hogar toma como dados el precio de los bienes y bonos, así como el salario y los dividendos. A esto le llamamos un problema de optimización dinámica debido a que el hogar toma decisiones hoy pensando en sus consecuencias mañana y en el futuro.
+Además de (2), se supone que el hogar está sujeto a una restricción de solvencia que le impide participar en esquemas tipo Ponzi. Se asume la siguiente restricción: 
+\[
+\lim_{T \to \infty} E_t \left\{ \Lambda_{t,T} \frac{B_T}{P_T} \right\} \geq 0 \tag{3}
+\] 
+para todo \( t \), donde \(\Lambda_{t,T} = \beta^{T-t} U_{c,T}/U_{c,t}\) es el factor de descuento estocástico. Puede interpretar como el valor presente esperado de la riqueza real en bonos en el horizonte $T$. 
+
+En la ecuación (2) se asume que existe ingreso permanente, recordando que $Q=1/i$, es el precio de los bonos. Intertemporalmente el ingreso se puede escribir de la siguiente forma: 
+\[P_tC_t+Q_tP_{t+1}C_{t+1}+Q^2_{t+1}P_{t+!}C_{t+1}+...\]
+
+Las condiciones de optimalidad implícitas por la maximización de (1) sujeto a (2) están dadas por:
+\[\mathcal{L}(C_t,N_t,Z_t,\lambda...)=\]
+\[E_0 \sum_{t=0}^{\infty}\beta^t U(C_t, N_t; Z_t) 
++\lambda(P_tC_t+Q_tP_{t+1}C_{t+1}+...-B_{t-1}-W_tN_t-D_t-...)\]
+Obteniendo los siguientes Criterios de Primer Orden (CPO):
+\[\frac{\partial\mathcal{L}}{\partial C_t}=\beta^tU_{c,t}+\lambda P_t=0\]
+\[\frac{\partial\mathcal{L}}{\partial N_t}=\beta^tU_{n,t}-\lambda W_t=0\]
+\[\frac{\partial\mathcal{L}}{\partial C_{t+1}}=\beta^{t+1}U_{c,t}^E+\lambda P_{t+1}^E=0\]
+Igualando las $\lambda$ se obtienen las siguientes expresiones:
+\[\frac{-\beta^tU_{c,t}}{P_t}=\frac{\beta^tU_{n,t}}{W_t}\]
+\[-\frac{U_{n,t}}{U_{c,t}}=\frac{W_t}{P_t} \tag{4}\]
+La expresión $-\frac{U_{n,t}}{U_{c,t}}$ indica La tasa marginal de sustitución entre ocio y consumo, expresa cuántas unidades adicionales de consumo requiere un hogar para estar dispuesto a renunciar a una unidad más de ocio y, por tanto, trabajar un poco más.
+Por otro lado, la expresión $\frac{W_t}{P_t}$ indica el salario real, mide la cantidad de bienes de consumo que el hogar obtiene a cambio de una unidad de trabajo ofrecida.
+Además: 
+\[\frac{-\beta^tU_{c,t}}{P_t}=\frac{-\beta^{t+1}U_{c,t+1}^E}{P_{t+1}^EQ_t}\]
+\[Q_t=\beta E_t\left\{ \frac{U_{c,t+1}}{U_{c,t}}\frac{P_t}{P_{t+1}} \right\}\tag{5}\]
+expresión que indica la condición de optimalidad intertemporal o Ecuación de Euler. 
+Puede interpretarse como el precio del bono $Q$ en el periodo $t$  corresponde al valor presente esperado de la tasa a la que el hogar estaría dispuesto a sustituir consumo actual por consumo futuro, expresado en bienes de consumo y ajustado por el factor de descuento $\beta$.
+Así como la condición de transversalidad 
+\[
+\lim_{T \to \infty} E_t \left\{ \Lambda_{t,T} \frac{B_T}{P_T} \right\} = 0 \tag{6}
+\]
+Se asume que la utilidad del período toma la forma:
+\[
+U(C_t, N_t; Z_t) = 
+\begin{cases}
+\left( \frac{C_t^{1-\sigma}-1}{1-\sigma} - \frac{N_t^{1+\varphi}}{1+\varphi} \right) Z_t & \text{para } \sigma \neq 1 \\
+\log C_t - \frac{N_t^{1+\varphi}}{1+\varphi} Z_t & \text{para } \sigma = 1
+\end{cases}
+\]
+donde \(\sigma \geq 0\) y \(\varphi \geq 0\) determinan, respectivamente, la curvatura de la utilidad del consumo y la desutilidad del trabajo. 
+El parámetro $\sigma$ es una medida de aversión relativa al riesgo del hogar, tambien puede interpretarse como elasticidad intertemporal de sustitución del consumo. 
+El parámetro $\varphi$ regula la velocidad con la que crece la desutilidad adicional de incrementar las horas trabajadas. Habitualmente se interpreta como el inverso de la elasticidad de la oferta laboral.
+El análisis es considerablemente simplificado por dos propiedades de la función de utilidad anterior: (i) separabilidad, es decir, \( U_{cn,t} = 0 \), y (ii) la constancia implícita de las elasticidades para la utilidad marginal del consumo y para la desutilidad marginal del trabajo, lo que conduce a aproximaciones log-linealizadas simples a las condiciones de equilibrio.
+Además, se asume que \( z_t \equiv \log Z_t \) sigue un proceso exógeno AR(1)
+
+\[
+z_t = \rho_z z_{t-1} + \epsilon_t^z
+\]
+donde \( \rho_z \in [0, 1] \).
+
+
+Asumiendo que $\sigma \neq 1$. Las condiciones de optimalidad del consumidor (4) y (5) se convierten así en: 
+\[
+U(C_t, N_t; Z_t) = 
+\left(\frac{C_t^{1-\sigma}-1}{1-\sigma} - \frac{N_t^{1+\varphi}}{1+\varphi}\right)Z_t\]
+\[\frac{W_t}{P_t}=-\frac{U_{n,t}}{U_{c,t}}\]
+\[U_{c,t} = \frac{\partial U_t}{\partial C_t} =\frac{(1-\sigma )C_t^{-\sigma}Z_t}{1-\sigma}=C_t^{-\sigma}Z_t\]
+\[U_{n,t} = \frac{\partial U_t}{\partial N_t} =-\frac{(1+\varphi )N_t^{\varphi}Z_t}{1+\varphi}=-N_t^{\varphi}Z_t\]
+\[\frac{W_t}{P_t}=-\frac{U_{n,t}}{U_{c,t}}=-\frac{-N_t^{\varphi}Z_t}{C_t^{-\sigma}Z_t}\]
+\[\frac{W_t}{P_t}=C_t^\sigma N_t^\varphi \tag{7}\]
+También se sabe que:
+\[U_{c,t+1} = \frac{\partial U_{t+1}}{\partial C_{t+1}}=C_{t+1}^{-\sigma}Z_{t+1}\]
+Por lo tanto, sustituyendo en la ecuación (5):
+\[Q=\beta E_t\left\{\frac{C_{t+1}^{-\sigma}Z_{t+1}}{C_t^{-\sigma}Z_t}\frac{P_t}{P_{t+1}}\right\}\]
+Reordenando: 
+\[Q=\beta E_t\left\{\left(\frac{C_{t+1}}{C_t}\right)^{-\sigma}\left(\frac{Z_{t+1}}{Z_{t}}\right)\left(\frac{P_t}{P_{t+1}}\right)\right\}\tag{8}\]
+Para referencia futura, la ecuación (7) puede reescribirse en forma log-lineal como: 
+\[
+w_t - p_t = \sigma c_t + \varphi n_t \tag{9}
+\]
+Donde las letras minúsculas denotan los logaritmos (naturales) de la variable correspondiente (por ejemplo, \( w_t \equiv \log W_t \)). La condición anterior puede interpretarse como una oferta laboral competitiva, determinando la cantidad de trabajo ofrecida como una función del salario real, dada la utilidad marginal del consumo (que es una función solo del consumo, bajo el supuesto anterior sobre la utilidad). El parámetro \( \varphi \) es la elasticidad inversa de la oferta laboral (Frisch). Nótese que la posición de la curva de oferta laboral es invariante a los shocks del desplazador de preferencias \( z_t \).
+Una aproximación log-lineal de (8) alrededor de un estado estacionario con tasas constantes de inflación y crecimiento del consumo produce, de forma que se transforma:
+\[\log Q=\log B + \sigma \log C_t-\sigma\log C_{t+1}^E+\log Z_{t+1}-\log Z_t+\log P_t-\log P_{t+1}^E\]
+Considerando las siguientes identidades:
+\begin{itemize}
+    \item $\log Q_t=-i$; nótese que $i_t$ corresponde al
+logaritmo del rendimiento bruto del bono (también llamada tasa de interés nominal).
+    \item $\log B=-\rho$; $ρ$ puede interpretarse como la tasa de descuento del hogar.
+    \item $\pi_{t+1}=\log P_{t+1}-\log P_t$; es la tasa de inflación entre $t$ y $t+1$.
+\end{itemize}
+Sustituyendo se obtiene:
+\[-i=-\rho+\sigma c_t-\sigma c_{t+1}^E+\rho_zz_t-z_t-(\log P_{t+1}^E-\log P _t)\]
+\[-\sigma c_t=i-\rho-\sigma c_{t+1}^E+\rho_zz_t-z_t-\pi_{t+1}^E\]
+Reordenando y dividiendo entre $-1/\sigma$ ambas partes de la ecuación:
+\[c_t=E\left\{c_{t+1}\right\}-\frac{1}{\sigma}(i_t-E_t\left\{\pi_{t+1}\right\}-\rho)+\frac{1}{\sigma}(1-\rho_z)z_t \tag{10}\]
+La expresión anterior es la Ecuación de Euler. Si bien el marco anterior no introduce explícitamente el dinero como un activo que los hogares pueden poseer, en algunos casos será conveniente postular una demanda de saldos reales con una forma log-lineal dada por (hasta ahora una constante aditiva):
+\[
+m_t - p_t = c_t - \eta i_t \tag{11}
+\]
+donde \( \eta \geq 0 \) denota la semielasticidad interés de la demanda de dinero. Una ecuación de demanda de dinero similar a (11) puede derivarse bajo una variedad de supuestos.
+\subsection{Empresas}
+Se supone que un gran número de empresas idénticas operan en la economía, produciendo un bien de consumo homogéneo. La tecnología de la empresa representativa se describe mediante la función de producción
+\[
+Y_t = A_t N_t^{1-\alpha} \tag{12}
+\]
+donde \( A_t \) representa el nivel de tecnología, y \( a_t \equiv \log A_t \) evoluciona en el tiempo de acuerdo con un proceso exógeno AR(1).
+\[
+a_t = \rho_a a_{t-1} + \varepsilon_t^a
+\]
+donde \( \rho_a \in [0, 1] \).
+Cada período la empresa maximiza las ganancias
+\[
+P_t Y_t - W_t N_t \tag{13}
+\]
+sujeto a (12), tomando el precio y el salario como dados.
+El Problema de la Empresa quedaría expresado:
+\[ \max B_t = P_t Y_t - W_t N_t \]
+\[\frac{\partial B_t}{\partial N_t} = P_t A_t (1-\alpha) N_t^{-\alpha} - W_t = 0 \]
+\[ \frac{W_t}{P_t} = A_t (1-\alpha) N_t^{-\alpha} \tag{14}\]
+Entonces linealizando:
+\[w_t-p_t=a_t-\alpha n_t+log(1-\alpha) \tag{15}\]
+que puede interpretarse como una demanda laboral, mapeando el salario real en la cantidad de trabajo demandada, dado el nivel de tecnología.
+\subsection{Equilibrio}
+El modelo base abstrae de fuentes de demanda de bienes distintas al consumo (como inversión, compras gubernamentales o exportaciones netas). En consecuencia, la condición de equilibrio del mercado de bienes está dada por
+\[
+y_t = c_t \tag{16}
+\]
+es decir, toda la producción debe ser consumida una aproximación de la ley de Say.
+Combinando las condiciones de optimalidad de hogares y empresas con (16) y la relación de producción agregada log-lineal
+\[
+y_t = a_t + (1 - \alpha)n_t \tag{17}
+\]
+se pueden determinar los niveles de equilibrio de empleo y producción a partir de la oferta (9) y demanda de trabajo (15):
+
+Oferta Laboral: $w_t - p_t = \sigma c_t+\varphi n_t$
+
+Demanda Laboral: $w_t - p_t = a_t + \log(1-\alpha) - \alpha n_t $
+\[\sigma c_t + \varphi n_t = a_t + \log(1-\alpha) - \alpha n_t \]
+\[\sigma c_t + \varphi n_t - a_t - \log(1-\alpha) + \alpha n_t = 0\]
+ recordando que $c_t=y_y=a_t + (1 - \alpha)n_t$, sustituyendo:
+\[\sigma[a_t - (1-\alpha)n_t] + \varphi n_t - a_t - \log(1-\alpha) + \alpha n_t = 0\]
+\[[\sigma(1-\alpha) + \varphi + \alpha]\,n_t + (\sigma - 1) a_t - \log(1-\alpha) = 0\]
+\[[\sigma(1-\alpha) + \varphi + \alpha]\,n_t = -(\sigma - 1) a_t + \log(1-\alpha)\]
+\[[\sigma(1-\alpha) + \varphi + \alpha]\,n_t = (1-\sigma) a_t + \log(1-\alpha)\]
+Lo que determina el nivel de empleo de equilibrio:
+\begin{equation*}
+n_t= \frac{1-\sigma}{\sigma(1-\alpha) + \varphi + \alpha}a_t
++\frac{\log(1-\alpha)}{\sigma(1-\alpha) + \varphi + \alpha}
+\end{equation*}
+Sustituyendo en (17), se obtiene la producción de equilibrio:
+\[
+y_t = a_t + (1 - \alpha)\left[\frac{1-\sigma}{\sigma(1-\alpha) + \varphi + \alpha}a_t
++\frac{\log(1-\alpha)}{\sigma(1-\alpha) + \varphi + \alpha}\right]
+\]
+\[
+y_t = a_t + \frac{(1 - \alpha)(1-\sigma)}{\sigma(1-\alpha) + \varphi + \alpha}a_t
++\frac{(1 - \alpha)\log(1-\alpha)}{\sigma(1-\alpha) + \varphi + \alpha}
+\]
+\[
+y_t = \frac{\sigma(1-\alpha) + \varphi + \alpha+(1 - \alpha)(1-\sigma)}{\sigma(1-\alpha) + \varphi + \alpha}a_t
++\frac{(1 - \alpha)\log(1-\alpha)}{\sigma(1-\alpha) + \varphi + \alpha}
+\]
+\[
+y_t = \frac{\sigma-\alpha\sigma + \varphi + \alpha+1-\sigma-\alpha+\alpha\sigma}{\sigma(1-\alpha) + \varphi + \alpha}a_t
++\frac{(1 - \alpha)\log(1-\alpha)}{\sigma(1-\alpha) + \varphi + \alpha}
+\]
+\[
+y_t = \frac{1+\varphi}{\sigma(1-\alpha) + \varphi + \alpha}a_t
++\frac{(1 - \alpha)\log(1-\alpha)}{\sigma(1-\alpha) + \varphi + \alpha}
+\]
+En resumen:
+\[n_t=\psi_{na}a_t+\psi_n \tag{18}\]
+\[y_t=\psi_{ya}a_t+\psi_y \tag{19}\]
+donde $ \psi_{na} \equiv \frac{1 - \sigma}{\sigma(1 - \alpha) + \varphi + \alpha} $, $\psi_{n} \equiv \frac{\log(1-\alpha)}{\sigma(1 - \alpha) + \varphi + \alpha}$, $\psi_{ya} \equiv \frac{1 + \varphi}{\sigma(1 - \alpha) + \varphi + \alpha}$
+donde $ \psi_{y} \equiv \frac{1 - \sigma}{\sigma(1 - \alpha) + \varphi + \alpha} $, $\psi_{n} \equiv \frac{\log(1-\alpha)}{\sigma(1 - \alpha) + \varphi + \alpha}$, $\psi_{ya} \equiv \frac{1 + \varphi}{\sigma(1 - \alpha) + \varphi + \alpha}$, y $\psi_y \equiv \frac{(1 - \alpha)\log(1-\alpha)}{\sigma(1-\alpha) + \varphi + \alpha} \equiv (1-\alpha)\psi_n$. 
+
+Además, dada el proceso de equilibrio para la producción, (10) puede usarse para determinar la tasa de interés real implícita, \(r_t \equiv i_t - E_t \{ \pi_{t+1} \}\), a partir de la ecuación de Euler (10):
+\[c_t=E\left\{c_{t+1}\right\}-\frac{1}{\sigma}(i-E\{\pi_{t+1}^E\}-\rho)+\frac{1}{\sigma}(1-\sigma^2)z_t\]
+\[c_t-E\left\{c_{t+1}\right\}=-\frac{1}{\sigma}(i-E\{\pi_{t+1}^E\}-\rho)+\frac{1}{\sigma}(1-\sigma^2)z_t\]
+\[-[E\left\{c_{t+1}\right\}-c_t]=-\frac{1}{\sigma}(i-E\{\pi_{t+1}^E\}-\rho)+\frac{1}{\sigma}(1-\sigma^2)z_t\]
+\[-\sigma[E\left\{c_{t+1}\right\}-c_t]=-(i-E\{\pi_{t+1}^E\}-\rho)+(1-\sigma^2)z_t\]
+Recordando que:
+\begin{itemize}
+    \item $c_t=y_t$
+    \item $ y_t = \frac{1+\varphi}{\sigma(1-\alpha) + \varphi + \alpha}a_t
++\frac{(1 - \alpha)\log(1-\alpha)}{\sigma(1-\alpha) + \varphi + \alpha}$
+    \item $E_t\left\{\Delta y_{t+1}
+\right\}=E\left\{y_{t+1}\right\}-y_t$
+    \item Si $
+a_t = \rho_a a_{t-1} + \varepsilon_t^a$, entonces $a_{t+1} = \rho_a a_{t} + \varepsilon_t^a$; en adición, se asume $\varepsilon_t^a=0$.
+\end{itemize}
+Sustituyendo en la expresión, una forma de obtener $r_t$:
+\[-\sigma[E\left\{y_{t+1}\right\}-y_t]=-(i-E\{\pi_{t+1}^E\}-\rho)+(1-\rho_z)z_t\]
+
+\[-\sigma E_t\left\{\Delta y_{t+1}
+\right\}=-(r_t-\rho)+(1-\rho_z)z_t\]
+
+\[r_t=\rho+(1-\rho_z)z_t+\sigma E_t\left\{\Delta y_{t+1} 
+\right\} \tag{20}\]
+
+Otra forma de desarrollar la ecuación (20) es desarrollando la diferencia $E\left\{y_{t+1}\right\}-y_t$, tal que:
+
+\[-\sigma\left[\left(\frac{1+\varphi}{\sigma(1-\alpha) + \varphi + \alpha}a_{t+1}
++\frac{(1 - \alpha)\log(1-\alpha)}{\sigma(1-\alpha) + \varphi + \alpha}\right)-\left(\frac{1+\varphi}{\sigma(1-\alpha) + \varphi + \alpha}a_t
++\frac{(1 - \alpha)\log(1-\alpha)}{\sigma(1-\alpha) + \varphi + \alpha}\right)\right]\]
+\[=-(i-E\{\pi_{t+1}^E\}-\rho)+(1-\rho_z)z_t\]
+
+\[-\sigma\left[\frac{1+\varphi}{\sigma(1-\alpha) + \varphi + \alpha}(a_{t+1}-a_t)
+\right]=-(i-E\{\pi_{t+1}^E\}-\rho)+(1-\rho_z)z_t\]
+
+\[-\sigma\left[\frac{1+\varphi}{\sigma(1-\alpha) + \varphi + \alpha}(\rho_a a_t-a_t)
+\right]=-(i-E\{\pi_{t+1}^E\}-\rho)+(1-\rho_z)z_t\]
+
+\[-\sigma\left[\frac{1+\varphi}{\sigma(1-\alpha) + \varphi + \alpha}(\rho_a a_t-a_t)
+\right]=\rho-r_t+(1-\rho_z)z_t\]
+
+\[r_t=\rho+(1-\rho_z)z_t+\sigma\left[\frac{1+\varphi}{\sigma(1-\alpha) + \varphi + \alpha}(\rho_a -1)a_t
+\right]\]
+
+\[r_t=\rho+(1-\rho_z)z_t-\sigma\left[\frac{1+\varphi}{\sigma(1-\alpha) + \varphi + \alpha}(1-\rho_a )a_t
+\right]\]
+
+\[r_t=\rho+(1-\rho_z)z_t-\sigma(1-\rho_a)\psi_{ya}a_t \tag{20}\]
+Finalmente, el salario real de equilibrio, \( \omega_t = w_t - p_t \), está dado por la ecuación (15), como sigue:
+\[\omega_t = a_t - \alpha n_t + \log(1 - \alpha)\]
+Sustituyendo el nivel de empleo de equilibrio:
+\[\omega_t = a_t - \alpha \left(\frac{1-\sigma}{\sigma(1-\alpha) + \varphi + \alpha}a_t
++\frac{\log(1-\alpha)}{\sigma(1-\alpha) + \varphi + \alpha}\right) + \log(1 - \alpha)\]
+
+\[\omega_t = a_t - \frac{\alpha(1-\sigma)}{\sigma(1-\alpha) + \varphi + \alpha}a_t
+-\frac{\alpha\log(1-\alpha)}{\sigma(1-\alpha) + \varphi + \alpha} + \log(1 - \alpha)\]
+
+\[\omega_t = \frac{\sigma-\alpha\sigma+\varphi+\alpha-\alpha+\alpha\sigma)}{\sigma(1-\alpha) + \varphi + \alpha}a_t
++\frac{\sigma(1-\alpha) + \varphi + \alpha-\alpha}{\sigma(1-\alpha) + \varphi + \alpha} \log(1 - \alpha)\]
+
+\[\omega_t = \frac{\sigma+\varphi}{\sigma(1-\alpha) + \varphi + \alpha}a_t
++\frac{\sigma(1-\alpha) + \varphi}{\sigma(1-\alpha) + \varphi + \alpha} \log(1 - \alpha)\]
+
+\[\omega_t = \psi_{wa}a_t+\psi_w \tag{21}\]
+donde \( \psi_{\omega a} = \frac{\sigma + \varphi}{\sigma (1 - \alpha) + \varphi + \alpha} \) y \( \psi_\omega = \frac{(\sigma (1 - \alpha) + \varphi) \log(1 - \alpha)}{\sigma (1 - \alpha) + \varphi + \alpha} \).
+
+Nótese que los niveles de equilibrio de empleo, producción y tasa de interés real se determinan independientemente de la política monetaria. En otras palabras, la política monetaria es neutral con respecto a esas variables reales. En el modelo simple, la producción, el empleo y el salario real fluctúan en respuesta a variaciones en la tecnología, aunque son invariantes a los shocks de preferencias. En particular, la producción siempre aumenta frente a un aumento de la productividad, con el tamaño del aumento dado por \( \psi_{ya} > 0 \). Lo mismo es cierto para el salario real. Por otro lado, el signo del empleo es ambiguo, dependiendo de si \( \sigma \) (que mide la fuerza del efecto ingreso sobre la oferta laboral) es mayor o menor que uno. Cuando \( \sigma < 1 \), el efecto sustitución en la oferta laboral resultante de un salario real más alto domina el efecto negativo causado por una menor utilidad marginal del consumo, lo que lleva a un aumento en el empleo. Lo contrario es cierto siempre que \( \sigma > 1 \). Cuando la utilidad del consumo es logarítmica (\( \sigma = 1 \)), el empleo permanece sin cambios frente a variaciones tecnológicas, porque los efectos sustitución e ingreso se cancelan exactamente entre sí. Finalmente, y bajo los supuestos sobre los procesos seguidos por \( a_t \) y \( z_t \), la tasa de interés real disminuye en respuesta a un shock tecnológico positivo, pero aumenta tras un aumento en \( z_t \).
+
+\subsection{Politica Monetaria y determinación de precios}
+Comencemos examinando las implicaciones de algunas reglas de tasa de interés. Las reglas que involucran agregados monetarios se introducirán más adelante. A lo largo del resto del documento se utiliza la ecuación fisheriana
+\[
+i_t = E_t \{ \pi_{t+1} \} + r_t \tag{22}
+\]
+Lo que implica que la tasa nominal se ajusta uno a uno con la inflación esperada, dada una tasa de interés real que está determinada exclusivamente por factores reales, como en (20). La ecuación (20) implica que en el estado estacionario sin crecimiento \( r = \rho \), es decir, la tasa de interés real corresponde a la tasa de descuento del hogar. Así se sigue de (22) que en el estado estacionario de previsión perfecta la tasa nominal y la inflación estarán relacionadas por 
+\[
+i = \rho + \pi
+\]
+En lo que sigue, el análisis se restringe a trayectorias de equilibrio no explosivas para la inflación y la tasa de interés nominal, es decir, trayectorias de equilibrio que permanecen dentro de una vecindad acotada del estado estacionario, para fluctuaciones suficientemente pequeñas en las fuerzas impulsoras exógenas.
+
+
+\subsubsection{Una Trayectoria Exógena para la Tasa de Interés Nominal}
+Consideremos primero el caso de una política monetaria que implica una trayectoria exógena para la tasa de interés nominal. Para concretar, asumamos la regla 
+\[
+i_t = i + v_t \tag{23}
+\]
+donde \(\{v_t\}\) se asume que sigue un proceso exógeno AR(1)
+\[
+v_t = \rho_v v_{t-1} + \varepsilon^v_t
+\]
+En adelante, el componente estocástico \(\{v_t\}\) en la regla de política bajo consideración se referirá como un shock de política monetaria. Debe interpretarse como una desviación aleatoria y transitoria de la conducta "usual" de la política monetaria anticipada por el público, debido a un cambio en las preferencias del formulador de políticas, una respuesta a un evento imprevisto inusual o, simplemente, un error en la implementación de la política monetaria. Incluso si uno considera esos shocks como empíricamente poco importantes, el análisis de sus efectos ayuda a descubrir cómo las intervenciones de política monetaria se transmiten a la economía bajo diferentes conjuntos de supuestos sobre la estructura de esta última. Un caso particular de esta regla corresponde a una tasa de interés constante, es decir, \( i_t = \bar{i} \) para todo \( t \). Nótese que \( \pi = \bar{i} - \rho \) es la inflación de estado estacionario (o el objetivo de inflación implícito de largo plazo) asociado con la regla anterior.
+Usando (22), escribimos
+\[
+E_t \{ \pi_{t+1} \} = i_t - r_t
+\]
+Además sabemos que $i = \rho + \pi$ y $i_t = i + v_t$. Por lo tanto
+\[\rho + \pi=i_t - v_t\]
+\[i_t= \rho + \pi+ v_t\]
+Sustituyando:
+\[
+E_t \{ \pi_{t+1} \} = \rho + \pi+ v_t - r_t
+\]
+\[
+E_t \{ \pi_{t+1} \} = \pi+ v_t - r_t+\rho
+\]
+\[
+E_t \{ \pi_{t+1} \} = \pi+ v_t - (r_t-\rho)
+\]
+\[
+E_t \{ \pi_{t+1} \} = \pi+ v_t - \hat{r_t}
+\]
+donde \(\hat{r_t} = r_t - \rho\) se determina independientemente de la regla de política monetaria, como se mostró anteriormente.
+
+Nótese que la inflación esperada está determinada únicamente por la ecuación anterior, ya que puede escribirse como una función de variables exógenas, usando (20). Pero la inflación actual no lo está. Debido a que no hay otra condición que pueda usarse para determinar la inflación, se sigue que cualquier trayectoria de inflación que satisfaga
+\[
+\pi_t = \pi + v_{t-1} - \hat{r}_{t-1} + \xi_t
+\]
+
+es consistente con el equilibrio, donde \(\xi_t\) es un shock, posiblemente no relacionado con los fundamentos económicos, que satisface \(E_{t-1} \{\xi_t\} = 0\) para todo \(t\). Equivalentemente, el nivel de precios está dado por
+\[
+p_t = \pi + p_{t-1} + v_{t-1} - \hat{r}_{t-1} + \xi_t
+\]
+
+Shocks como \(\xi_t\) a menudo se denominan en la literatura como shocks de mancha solar (sunspot shocks). Un equilibrio en el que tales factores no fundamentales pueden causar fluctuaciones en una o más variables se denomina equilibrio indeterminado. El ejemplo anterior muestra cómo una tasa de interés nominal exógena conduce a la indeterminación del nivel de precios.
+
+Nótese que el salario nominal de equilibrio es igual, en logaritmos, al salario real, que está determinado por (21), más el nivel de precios, que es indeterminado. Así, el salario nominal hereda la indeterminación del nivel de precios.
+\subsubsection{Una Regla Simple de Tasa de Interés}
+Supongamos que el banco central ajusta la tasa de interés nominal en respuesta a desviaciones de la inflación de un objetivo \(\pi\), de acuerdo con la regla de tasa de interés
+\[
+i_t = \rho + \pi + \phi_\pi (\pi_t - \pi) + v_t
+\]
+donde \(\phi_\pi \geq 0\) es un coeficiente que determina la fuerza de la respuesta endógena de la política monetaria y \(\{v_t\}\) es un desplazador exógeno de política monetaria, como se definió anteriormente.
+
+Combinando la regla anterior con la ecuación fisheriana (22) se obtiene
+\[
+i_t = E_t \{ \pi_{t+1} \} + r_t
+\]
+\[
+i_t = \rho + \pi + \phi_\pi (\pi_t - \pi) + v_t
+\]
+\[E_t \{ \pi_{t+1} \} + r_t=\rho + \pi + \phi_\pi (\pi_t - \pi) + v_t\]
+\[
+E_t \{\pi_{t+1}\} = -r_t + \rho + \pi + \phi_\pi (\pi_t - \pi) + v_t
+\]
+\[
+E_t \{\pi_{t+1}\} - \pi = -(r_t - \rho)+ \phi_\pi (\pi_t-\pi) + v_t 
+\]
+\[
+E_t \{\hat{\pi}_{t+1}\} = -\hat{r}_t+ \phi_\pi\hat{\pi}_t + v_t 
+\]
+\[
+\phi_\pi\hat{\pi}_t=E_t \{\hat{\pi}_{t+1}\} +\hat{r}_t- v_t 
+\]
+donde \(\hat{\pi}_t = \pi_t - \pi\). Se hace una distinción entre dos casos, dependiendo de si el coeficiente de inflación en la regla anterior, \(\phi_{\pi}\), es mayor o menor que uno.
+
+Si \(\phi_{\pi} > 1\), la ecuación en diferencias anterior tiene solo una solución no explosiva. Esa solución puede obtenerse resolviendo (24) hacia adelante, lo que produce
+ \[ \text{En t+1}\rightarrow \phi_{\pi} \hat{\pi}_{t+1} = \hat{r}_{t+1} + E_{t+1}\left\{\pi_{t+2}\right\} -v_{t+1} \]
+ \[ \text{En t+2}\rightarrow \phi_{\pi} \hat{\pi}_{t+2} = \hat{r}_{t+2} + E_{t+2}\left\{\pi_{t+3}\right\} -v_{t+2} \]
+ Sustituyendo en $t+1$, queda:
+ \[\phi_{\pi} \hat{\pi}_{t+1} = \hat{r}_{t+1} + \frac{1}{\phi_\pi}E_{t+1}\left\{\hat{r}_{t+2} + E_{t+2}\left\{\pi_{t+3}\right\} -v_{t+2}\right\} -v_{t+1} \]
+ En $\phi_\pi\hat{\pi}_t$, queda:
+\[ \phi_{\pi} \hat{\pi}_{t} = \hat{r}_{t} + \frac{1}{\phi_{\pi }} E_{t} \left\{\hat{r}_{t+1} + \frac{1}{\phi_{\pi}} E_{t+1} \left\{\hat{r}_{t+2} + E_{t+2}\left\{\hat{\pi}_{t+3}\right\} - v_{t+2} \right\}-v_{t+1}\right\} - v_t \]
+
+\[ \hat{\pi}_{t} = \frac{1}{\phi_\pi}(\hat{r}_t- v_t ) + \frac{1}{\phi_{\pi}^2} E_{t} \left\{\hat{r}_{t+1} -v_{t+1}\right\}+\frac{1}{\phi_{\pi}^3} E_{t+1} \left\{\hat{r}_{t+2} - v_{t+2} \right\} +\frac{1}{\phi_{\pi}^4}E_{t+2}\left\{\hat{\pi}_{t+3}\right\}\]
+De forma general para dos periodos:
+\[ \hat{\pi}_{t} = \frac{1}{\phi_\pi^{4}}E_{t+2}\left\{\hat{\pi}_{t+3}\right\} + \sum_{k=0}^2\frac{1}{\phi_{\pi}^{k+1}} E_{t} \left\{ \hat{r}_{t+k}-v_{t+k}\right\}  \]
+De forma general para $k$ periodos:
+\[ \hat{\pi}_{t} = \frac{1}{\phi_\pi^{k+2}}E_{t+k}\left\{\hat{\pi}_{t+k+1}\right\} + \sum_{k=0}^\infty\frac{1}{\phi_{\pi}^{k+1}} E_{t} \left\{ \hat{r}_{t+k}-v_{t+k}\right\} \]
+Si $\lim_{k\rightarrow\infty}\frac{1}{\phi_\pi^{k+2}}E_{t+k}\left\{\hat{\pi}_{t+k+1}\right\} =0$ la expresión general queda:
+\[ \hat{\pi}_{t} = \sum_{k=0}^\infty\phi_{\pi}^{-(k+1)} E_{t} \left\{ \hat{r}_{t+k}-v_{t+k}\right\} \tag{25}\]
+La ecuación anterior determina completamente la inflación (y, por lo tanto, el nivel de precios) como una función de la trayectoria de la tasa de interés real, que a su vez es una función de fuerzas reales exógenas, como se muestra en (20). En particular, bajo los procesos impulsores asumidos para los parámetros de tecnología y preferencias, la inflación puede escribirse a partir de las siguientes condiciones:
+\begin{itemize}
+    \item $z_{t+1}=\rho_zz_t+\epsilon_{t+1}^z \quad| \quad\epsilon_{t+1}^z=0$
+    \item $v_{t+1} = \rho_v v_{t} + \varepsilon_{t+1}^v \quad| \quad \varepsilon_{t+1}^v=0$
+    \item $r_t=\rho+(1-\rho_z)z_t-\sigma(1-\rho_a)\psi_{ya}a_t$
+    \item $\hat{r}_t=r_t-\rho=(1-\rho_z)z_t-\sigma(1-\rho_a)\psi_{ya}a_t$
+\end{itemize}
+Sustituyendo en (25) para $k=0,1$:
+\begin{equation*}
+    k=0 \rightarrow \phi^{-1}E_t\{\hat{r}_t-v_t\}=\phi^{-1}\{(1-\rho_z)z_t-\sigma(1-p_a)\psi y_aa_t-v_t\}
+\end{equation*}
+
+\begin{equation*}
+    k=1 \rightarrow \phi^{-2}E_{t+1}\{\hat{r}_{t+1}-v_{t+1}\}=\phi^{-2}\{(1-\rho_z)z_{t+1}-\sigma(1-p_a)\psi y_aa_{t+1}-v_{t+1}\}
+\end{equation*}
+
+\begin{equation*}
+    k=1 \rightarrow \phi^{-2}E_{t+1}\{\hat{r}_{t+1}-v_{t+1}\}=\phi^{-2}\{(1-\rho_z)\rho_z z_{t}-\sigma(1-p_a)\psi y_a\rho_a a_{t}-\rho_v v_{t}\}
+\end{equation*}
+Sustituyendo y desarrollando (25) para $k=0,1,2,...$
+
+\begin{multline*}
+    \hat{\pi}_t = \frac{1}{\phi_\pi} (1-\rho_z)z_t + \frac{1}{\phi^2_\pi}(1-\rho_z)\rho_z z_t + \frac{1}{\phi^3_\pi}(1-\rho_z)\rho_z^2 z_t + \cdots \\
+    - \frac{1}{\phi_\pi}\sigma(1-\rho_a)\psi_{ya}a_t - \frac{1}{\phi_\pi^2}\sigma(1-\rho_a)\psi_{ya}\rho_a a_t - \frac{1}{\phi_\pi^2}\sigma(1-\rho_a)\psi_{ya}\rho_a^2 a_t - \cdots \\
+    - \frac{1}{\phi_\pi}v_t - \frac{1}{\phi_\pi^2}\rho_v v_{t} - \frac{1}{\phi_\pi^3}\rho_v^2 v_{t} - \cdots
+\end{multline*}
+Ahora, analizando las secuencia de los componentes de la sumatoria. Empezando por el componente de $z_t$:
+\[
+\frac{1}{\phi_\pi} (1-\rho_z)z_t + \frac{1}{\phi^2_\pi}(1-\rho_z)\rho_z z_t + \frac{1}{\phi^3_\pi}(1-\rho_z)\rho_z^2 z_t + \cdots
+\]
+\[
+\left(\frac{1}{\phi_\pi} (1-\rho_z) + \frac{1}{\phi^2_\pi}(1-\rho_z)\rho_z + \frac{1}{\phi^3_\pi}(1-\rho_z)\rho_z^2+ \cdots\right)z_t=s_zz_t\]
+\begin{equation*}
+    s_z=\frac{(1-\rho_z) }{\phi_\pi}+\frac{(1-\rho_z)\rho_z}{\phi_\pi^2}+\frac{(1-\rho_z)\rho_z^2}{\phi_\pi^3}+....
+\end{equation*}
+\begin{equation*}
+    s_z=\frac{1-\rho_z }{\phi_\pi}\left(1+\frac{\rho_z}{\phi_\pi}+\frac{\rho_z^2}{\phi_\pi^3}+...\right)=\frac{1-\rho_z }{\phi_\pi}s'_z
+\end{equation*}
+\begin{equation*}
+    s_z'=1+\frac{\rho_z}{\phi_\pi}+\frac{\rho_z^2}{\phi_\pi^3}+...=1+\frac{\rho_z}{\phi_\pi}\left(1+\frac{\rho_z}{\phi_\pi}+\frac{\rho_z^2}{\phi_\pi^3}+...\right)
+\end{equation*}
+\begin{equation*}
+    s_z'=1+\frac{\rho_z}{\phi_\pi} s'_z
+\end{equation*}
+\begin{equation*}
+    s_z'-\frac{\rho_z}{\phi_\pi} s'_z=1
+\end{equation*}
+\begin{equation*}
+    \frac{\phi_\pi-\rho_z}{\phi_\pi} s'_z=1
+\end{equation*}
+\begin{equation*}
+    s'_z=\frac{\phi_\pi}{\phi_\pi-\rho_z}
+\end{equation*}
+\begin{equation*}
+    s_z=
+\frac{1-\rho_z}{\phi_\pi}s'_z
+\end{equation*}
+\begin{equation*}
+    s_z=\frac{1-\rho_z}{\phi_\pi} \frac{\phi_\pi}{\phi_\pi-\rho_z}
+\end{equation*}
+\begin{equation*}
+    s_z=\frac{1-\rho_z}{\phi_\pi-\rho_z}
+\end{equation*}
+Para el componente $a_t$:
+\begin{equation*}
+     - \frac{1}{\phi_\pi}\sigma(1-\rho_a)\psi_{ya}a_t - \frac{1}{\phi_\pi^2}\sigma(1-\rho_a)\psi_{ya}\rho_a a_t - \frac{1}{\phi_\pi^3}\sigma(1-\rho_a)\psi_{ya}\rho_a^2 a_t - \cdots
+\end{equation*}
+\begin{multline*}
+-\left(\frac{1}{\phi_\pi}\sigma(1-\rho_a)\psi_{ya}+\frac{1}{\phi_\pi^2}\sigma(1-\rho_a)\psi_{ya}\rho_a+\frac{1}{\phi_\pi^3}\sigma(1-\rho_a)\psi_{ya}\rho_a^2+\cdots\right)a_t=-s_a a_t
+\end{multline*}
+\[
+s_a=\frac{1}{\phi_\pi}\sigma(1-\rho_a)\psi_{ya}+\frac{1}{\phi_\pi^2}\sigma(1-\rho_a)\psi_{ya}\rho_a+\frac{1}{\phi_\pi^3}\sigma(1-\rho_a)\psi_{ya}\rho_a^2+\cdots
+\]
+\[
+s_a=\frac{\sigma(1-\rho_a)\psi_{ya}}{\phi_\pi}\left(1+\frac{\rho_a}{\phi_\pi}+\frac{\rho_a^2}{\phi_\pi^2}+\cdots\right)=\frac{\sigma(1-\rho_a)\psi_{ya}}{\phi_\pi}s'_a
+\]
+\[s'_a=1+\frac{\rho_a}{\phi_\pi}+\frac{\rho_a^2}{\phi_\pi^2}+\cdots=1+\frac{\rho_a}{\phi_\pi}\left(1+\frac{\rho_a}{\phi_\pi}+\frac{\rho_a^2}{\phi_\pi^2}+\cdots\right)
+\]
+\[
+s'_a=1+\frac{\rho_a}{\phi_\pi} s'_a
+\]
+\[
+s'_a-\frac{\rho_a}{\phi_\pi} s'_a=1
+\]
+\[
+\frac{\phi_\pi-\rho_a}{\phi_\pi} s'_a=1
+\]
+\[
+s'_a=\frac{\phi_\pi} {\phi_\pi-\rho_a}
+\]
+\[s_a=\frac{\sigma(1-\rho_a)\psi_{ya}}{\phi_\pi}s'_a
+\]
+\[
+s_a=\frac{\sigma(1-\rho_a)\psi_{ya}}{\phi_\pi}\frac{\phi_\pi} {\phi_\pi-\rho_a}
+\]
+\[
+s_a=\frac{\sigma(1-\rho_a)\psi_{ya}}{\phi_\pi-\rho_a}
+\]
+Para el componente $v_t$:
+\[- \frac{1}{\phi_\pi}v_t - \frac{1}{\phi_\pi^2}\rho_v v_{t} - \frac{1}{\phi_\pi^3}\rho_v^2 v_{t} - \cdots\]
+\[
+- \left(\frac{1}{\phi_\pi} + \frac{1}{\phi_\pi^2}\rho_v + \frac{1}{\phi_\pi^3}\rho_v^2  + \cdots\right)v_{t}=-s_vv_t
+\]
+\[
+s_v=\frac{1}{\phi_\pi} + \frac{1}{\phi_\pi^2}\rho_v + \frac{1}{\phi_\pi^3}\rho_v^2  + \cdots
+\]
+\[
+s_v=\frac{1}{\phi_\pi}\left(1+\frac{\rho_v}{\phi_\pi}+\frac{\rho_v^2}{\phi_\pi^2}+\cdots\right)=\frac{1}{\phi_\pi}s'_v
+\]
+\[
+s'_v=1+\frac{\rho_v}{\phi_\pi}+\frac{\rho_v^2}{\phi_\pi^2}+\cdots=1+\frac{\rho_v}{\phi_\pi}\left(1+\frac{\rho_v}{\phi_\pi}+\frac{\rho_v^2}{\phi_\pi^2}+\cdots\right)
+\]
+\[
+s'_v=1+\frac{\rho_v}{\phi_\pi} s'_v
+\]
+\[
+s'_v-\frac{\rho_v}{\phi_\pi} s'_v=1
+\]
+\[
+\frac{\phi_\pi-\rho_v}{\phi_\pi} s'_v=1
+\]
+\[
+s'_v=\frac{\phi_\pi} {\phi_\pi-\rho_v}
+\]
+\[
+s_v=\frac{1}{\phi_\pi}s'_v
+\]
+\[
+s_v=\frac{1}{\phi_\pi}\frac{\phi_\pi} {\phi_\pi-\rho_v}
+\]
+\[
+s_v=\frac{1}{\phi_\pi-\rho_v}
+\]
+Sustituyendo en la expresión original y recordando que $\hat{\pi}_t=\pi_t-\pi$:
+\begin{multline*}
+    \hat{\pi}_t =\frac{1}{\phi_\pi} (1-\rho_z)z_t + \frac{1}{\phi^2_\pi}(1-\rho_z)\rho_z z_t + \frac{1}{\phi^3_\pi}(1-\rho_z)\rho_z^2 z_t + \cdots \\
+    - \frac{1}{\phi_\pi}\sigma(1-\rho_a)\psi_{ya}a_t - \frac{1}{\phi_\pi^2}\sigma(1-\rho_a)\psi_{ya}\rho_a a_t - \frac{1}{\phi_\pi^2}\sigma(1-\rho_a)\psi_{ya}\rho_a^2 a_t - \cdots \\
+    - \frac{1}{\phi_\pi}v_t - \frac{1}{\phi_\pi^2}\rho_v v_{t} - \frac{1}{\phi_\pi^3}\rho_v^2 v_{t} - \cdots
+\end{multline*}
+\begin{multline*}
+\hat{\pi}_t =\left(\frac{1}{\phi_\pi} (1-\rho_z) + \frac{1}{\phi^2_\pi}(1-\rho_z)\rho_z + \frac{1}{\phi^3_\pi}(1-\rho_z)\rho_z^2+ \cdots\right)z_t\\-\left(\frac{1}{\phi_\pi}\sigma(1-\rho_a)\psi_{ya}+\frac{1}{\phi_\pi^2}\sigma(1-\rho_a)\psi_{ya}\rho_a+\frac{1}{\phi_\pi^3}\sigma(1-\rho_a)\psi_{ya}\rho_a^2+\cdots\right)a_t\\- \left(\frac{1}{\phi_\pi} + \frac{1}{\phi_\pi^2}\rho_v + \frac{1}{\phi_\pi^3}\rho_v^2  + \cdots\right)v_{t}
+\end{multline*}
+\[
+\hat{\pi}_t=s_zz_t-s_aa_t-s_vv_t
+\]
+\[
+\pi_t-\pi=\frac{1-\rho_z}{\phi_\pi-\rho_z}z_t-\frac{\sigma(1-\rho_a)\psi_{ya}}{\phi_\pi-\rho_a}a_t-\frac{1}{\phi_\pi-\rho_v}v_t
+\]
+Finalmente, la inflación puede escribirse como:
+\[
+\pi_t=\pi+\frac{1-\rho_z}{\phi_\pi-\rho_z}z_t-\frac{\sigma(1-\rho_a)\psi_{ya}}{\phi_\pi-\rho_a}a_t-\frac{1}{\phi_\pi-\rho_v}v_t
+\]
+Nótese que un banco central que sigue una regla de la forma considerada aquí puede influir en el grado de volatilidad de la inflación a través de su elección de \(\phi_{\pi}\). Cuanto mayor sea ese coeficiente, menor será el impacto de los shocks reales sobre la inflación. Se observa que los shocks de política monetaria, \(v_t\), generan fluctuaciones "innecesarias" en la inflación.
+
+Dada la trayectoria de equilibrio para la inflación, los niveles de precios y salarios nominales están determinados únicamente por las identidades \(p_t = p_{t-1} + \pi_t\) y \(w_t = \omega_t + p_t\), con el salario real \(\omega_t\) dado por (21).
+
+Nótese que un endurecimiento exógeno de la política monetaria (es decir, una realización positiva de \(v_t\)) reduce la inflación y, si es persistente (es decir, \(\rho_v > 0\)), también la tasa de interés nominal, ya que \(\frac{\partial i_t}{\partial \varepsilon^v_t} = -\frac{\rho_v}{\phi_{\pi} - \rho_v}\). Suponiendo una función de demanda de dinero de la forma (11) la respuesta (contemporánea) de la oferta monetaria al mismo shock está dada por \(\frac{\partial m_t}{\partial \varepsilon^v_t} = \frac{\eta \rho_v - 1}{\phi_{\pi} - \rho_v}\), que puede ser positiva o negativa, dependiendo de los valores de \(\eta\) y \(\rho_v\). Así, bajo la regla de tasa de interés asumida, un efecto de liquidez estará presente en respuesta a un shock de política monetaria si y solo si \(\eta \rho_v > 1\), porque en ese caso la tasa nominal disminuirá y la oferta monetaria aumentará en respuesta al shock. Sin embargo, y en contraste con la evidencia mostrada en el capítulo 1, las respuestas anteriores estarán acompañadas por una disminución en los precios (dado \(\frac{\partial \pi_t}{\partial \varepsilon^v_t} = -\frac{1}{\phi_{\pi} - \rho_v}\)), y ningún efecto sobre la producción o cualquier otra variable real.
+
+\section{El modelo básico Nuevo Keynesiano}
+Este capítulo desarrolla la estructura básica del modelo Nuevo Keynesiano, integrando precios rígidos y competencia monopolística dentro de un marco DSGE. A partir de la construcción presentada en capítulos anteriores, se introduce explícitamente la fijación escalonada de precios y se deriva la dinámica que vincula la actividad económica con la inflación. El objetivo central es mostrar cómo las fricciones nominales permiten que la política monetaria tenga efectos reales en el corto plazo y cómo estas rigideces moldean el comportamiento de las empresas al fijar precios bajo demanda diferenciada. 
+
+Este modelo parte de dos premisas fundamentales:
+\begin{itemize}
+\item  Existencia de competencia imperfecta en el mercado de bienes, lo que implica que cada empresa produce un bien diferenciado y establece su propio precio —no lo toma como dado— sujeto a una curva de demanda que limite sus ventas.
+
+\item  Presencia de rigidez nominal en precios, asumida mediante el esquema escalonado de ajuste planteado por Calvo (1983), donde en cada periodo solo una proporción de firmas puede modificar su precio y la duración del mismo es aleatoria
+\end{itemize}
+
+\subsection{Hogares}
+Asumimos que el hogar representativo busca maximizar:
+\[
+E_0 \sum_{t=0}^{\infty} \beta^{t} U(C_t, N_t; Z_t)
+\]
+Donde \(C_t \) es
+\[    
+C_t = \left( \int_{0}^{1} C_t(i)^{1 - \frac{1}{\epsilon}} \, di \right)^{\frac{\epsilon}{\epsilon - 1}}
+\]
+ para cada $i$, los consumidores escogen $C_t(i)$ a un precio $P_t(i)$ para maximizar el gasto total
+
+ \[
+ z=\int_{0}^{1} P_t(i) C_t(i) d_i
+\]
+ que está sujeto a una límite presupuestario:
+ \[\int_{0}^{1} P_t(i) C_t(i) d_i+ Q_t B_t \geq  B_{t-1} + W_t N_t + D_t\]
+
+ para $t=0,1,2...,$, donde $P_t(i)$ es el precio del bien $i$, $N_t$ representa el nivel de empleo o las horas trabajadas, $W_t$ es el salario nominal, $B_t$ representa las compras de los bonos de descuento de un periodo (a un precio $Q_t$) y $D_t$ los dividendos de las empresas. 
+
+ Por lo que, el siguiente paso es resolver el problema de optimización tomando $(2)$ como referencia. 
+ 
+Derivación de la demanda óptima de la variedad $i$
+
+El planteamiento parte del problema intratemporal del hogar, quien selecciona 
+el conjunto $\{C_t(i)\}_{i\in[0,1]}$ con el objetivo de maximizar su consumo agregado,
+estando limitado por el gasto total disponible para ese periodo. 
+Para eso se plantea el siguiente Lagrangiano
+
+\[
+\mathcal{L}
+=
+\left[
+\int_{0}^{1} C_t(i)^{\frac{\epsilon-1}{\epsilon}}\,di
+\right]^{\frac{\epsilon}{\epsilon-1}}
++
+\lambda\left(
+z-\int_{0}^{1}P_t(i)C_t(i)\,di
+\right).
+\]
+
+El primer término es el agregador CES (Dixit--Stiglitz) y el segundo impone la restricción de gasto, donde $\lambda$ es el multiplicador asociado.
+
+Estableciendo la condición de primer orden (FOC).
+Se deriva $\mathcal{L}$ respecto a una variedad específica $C_t(i)$. Denotemos
+
+\[
+X \equiv \int_{0}^{1} C_t(j)^{\frac{\epsilon-1}{\epsilon}}\,dj,
+\qquad\text{de modo que}\qquad
+C_t = X^{\frac{\epsilon}{\epsilon-1}}.
+\]
+
+Entonces el Lagrangiano puede leerse como $\mathcal{L}=X^{\frac{\epsilon}{\epsilon-1}}+\lambda\left(z-\int_0^1 P_t(j)C_t(j)\,dj\right)$.  
+Aplicando regla de la cadena:
+
+\[
+\frac{\partial \mathcal{L}}{\partial C_t(i)}
+=
+\frac{\epsilon}{\epsilon-1}X^{\frac{1}{\epsilon-1}}
+\cdot
+\frac{\partial X}{\partial C_t(i)}
+-
+\lambda P_t(i).
+\]
+
+Ahora, como $X$ es un integral, su derivada respecto a $C_t(i)$ es:
+\[
+\frac{\partial X}{\partial C_t(i)}
+=
+\frac{\epsilon-1}{\epsilon}C_t(i)^{-\frac{1}{\epsilon}}.
+\]
+Sustituyendo esto en la expresión anterior se obtiene exactamente la FOC:
+
+\[
+\frac{\partial \mathcal{L}}{\partial C_t(i)}
+=
+\frac{\epsilon}{\epsilon-1}
+\left[
+\int_{0}^{1} C_t(j)^{1-\frac{1}{\epsilon}}\,dj
+\right]^{\frac{1}{\epsilon-1}}
+\frac{\epsilon-1}{\epsilon}
+C_t(i)^{-\frac{1}{\epsilon}}
+-
+\lambda P_t(i)
+=0.
+\]
+Simplificando $\frac{\epsilon}{\epsilon-1}$ y $\frac{\epsilon-1}{\epsilon}$, lo que deja
+\[
+\left[
+\int_{0}^{1} C_t(j)^{1-\frac{1}{\epsilon}}\,dj
+\right]^{\frac{1}{\epsilon-1}}
+C_t(i)^{-\frac{1}{\epsilon}}
+-
+\lambda P_t(i)
+=0.
+\]
+
+Reescribiendo  usando la definición de $C_t$. 
+El término entre corchetes es $X^{\frac{1}{\epsilon-1}}$.  
+Usando $C_t = X^{\frac{\epsilon}{\epsilon-1}}$, elevamos ambos lados a la potencia $1/\epsilon$:
+
+\[
+C_t^{\frac{1}{\epsilon}}
+=
+\left(X^{\frac{\epsilon}{\epsilon-1}}\right)^{\frac{1}{\epsilon}}
+=
+X^{\frac{1}{\epsilon-1}}
+=
+\left[
+\int_{0}^{1} C_t(j)^{\frac{\epsilon-1}{\epsilon}}\,dj
+\right]^{\frac{1}{\epsilon-1}}.
+\]
+
+Con esto, la condición anterior se convierte en
+
+\[
+C_t^{\frac{1}{\epsilon}}\,C_t(i)^{-\frac{1}{\epsilon}}
+-
+\lambda P_t(i)
+=0.
+\]
+Despejando de $C_t(i)$.  
+
+\[
+C_t^{\frac{1}{\epsilon}}\,C_t(i)^{-\frac{1}{\epsilon}}
+=
+\lambda P_t(i)
+\]
+
+Dividimos por $\lambda P_t(i)$:
+
+\[
+C_t(i)^{-\frac{1}{\epsilon}}
+=
+\frac{\lambda P_t(i)}{C_t^{1/\epsilon}}.
+\]
+
+Invertimos ambos lados y elevamos a la potencia $\epsilon$ para aislar $C_t(i)$:
+
+\[
+C_t(i)
+=
+\left(
+\frac{C_t^{1/\epsilon}}{\lambda P_t(i)}
+\right)^{\epsilon}.
+\]
+
+La expresión resultante para la demanda de la variedad $i$ indica que dicha demanda 
+disminuye cuando su precio relativo $P_t(i)$ aumenta, mientras que se incrementa 
+con un mayor nivel de consumo total $C_t$. La intensidad con la que responde 
+a cambios en precios está determinada por el parámetro $\epsilon$.
+
+
+Con esa expresión ya podemos comparar dos variedades cualesquiera, digamos $i$ y $j$.
+
+\[
+C_t(i)=\left(\frac{C_t^{1/\epsilon}}{\lambda P_t(i)}\right)^{\epsilon},
+\qquad
+C_t(j)=\left(\frac{C_t^{1/\epsilon}}{\lambda P_t(j)}\right)^{\epsilon},
+\]
+
+\[
+\frac{C_t(i)}{C_t(j)}
+=
+\left(\frac{C_t^{1/\epsilon}}{\lambda P_t(i)}\right)^{\epsilon}
+\left(\frac{\lambda P_t(j)}{C_t^{1/\epsilon}}\right)^{\epsilon}.
+\]
+
+Se observa de manera inmediata que el término $C_t^{1/\epsilon}$ se elimina al 
+aparecer en numerador y denominador, al igual que el multiplicador $\lambda$. 
+El resultado final conserva únicamente la relación de precios relativos:
+
+
+\[
+\frac{C_t(i)}{C_t(j)}
+=
+\left(\frac{P_t(j)}{P_t(i)}\right)^{\epsilon}.
+\]
+
+En otras palabras, la proporción de consumo entre dos bienes diferenciados queda 
+determinada exclusivamente por su precio relativo, elevado a la elasticidad de 
+sustitución entre variedades.
+
+Finalmente, si despejamos $C_t(i)$ multiplicando ambos lados por $C_t(j)$, obtenemos la demanda de la variedad $i$ en función de la variedad $j$:
+
+\[
+C_t(i)= C_t(j)\left(\frac{P_t(j)}{P_t(i)}\right)^{\epsilon}.
+\]
+
+A partir de la relación entre dos variedades, ya podemos regresar a la ecuación de gasto total. Por lo que retomamos $(2)$ y ahora sustituimos la expresión que ya obtuvimos para cada variedad,
+
+\[
+C_t(i) = C_t(j)\left(\frac{P_t(j)}{P_t(i)}\right)^{\epsilon}.
+\]
+
+Al hacer la sustitución:
+
+\[
+z=\int_0^1 P_t(i)\, C_t(j)\left(\frac{P_t(j)}{P_t(i)}\right)^{\epsilon} di
+\]
+
+Se puede reorganizar agrupando los términos que no dependen de $i$:
+
+\[
+z = C_t(j)\, P_t(j)^{\epsilon} \int_0^1 P_t(i)^{1-\epsilon}\, di
+\]
+
+Aquí, la integral que queda refleja cómo se agregan los precios relativos dentro del agregador CES. El siguiente paso es despejar $C_t(j)$:
+
+\[
+C_t(j)
+=
+\frac{z\,P_t(j)^{-\epsilon}}
+{\int_0^1 P_t(i)^{1-\epsilon}\,di}.
+\]
+
+Finalmente, usando la identidad
+
+\[
+\left[
+\int_0^1 P_t(i)^{1-\epsilon} di
+\right]^{\frac{1}{1-\epsilon}}
+=
+P_t,
+\]
+
+podemos escribir el denominador:
+
+\[
+C_t(j)
+=
+\frac{zP_t(j)^{-\epsilon}}
+{\left[
+\left(\int_0^1 P_t(i)^{1-\epsilon} di\right)^{\frac{1}{1-\epsilon}}
+\right]^{1-\epsilon}}.
+\]
+
+La expresión anterior evidencia que el consumo asignado a una variedad $j$ está 
+determinado por el nivel general de precios —vinculado al índice Dixit–Stiglitz— 
+y por su precio individual $P_t(j)$. 
+El punto clave es que el integral presente en el denominador se reemplaza por el 
+índice agregado $P_t$, permitiendo así derivar la forma final de la demanda.
+
+
+\[
+C_t(j) = z\, P_t(j)^{-\epsilon} P_t^{\epsilon-1}. 
+\]
+
+Ahora que ya tenemos la expresión para cada variedad, podemos regresar al índice de consumo agregado.  
+Recordemos que el nivel de precios está definido como:
+
+\[
+P_t=\left[\int_0^1 P_t(i)^{1-\epsilon}\,di\right]^{\frac{1}{1-\epsilon}},
+\]
+
+y que, para cada variedad, ya obtuvimos:
+
+\[
+C_t(i)=\frac{z\, P_t(i)^{-\epsilon}}{P_t^{1-\epsilon}}.
+\]
+
+Con eso, sustituimos $C_t(i)$ directamente dentro del agregador de consumo:
+
+\[
+C_t=\left[\int_0^1 C_t(i)^{\,1-\frac{1}{\epsilon}}\,di\right]^{\frac{\epsilon}{\epsilon-1}}.
+\]
+
+El paso a seguir es elevar $C_t(i)$ a la potencia $1-\frac{1}{\epsilon}$:
+
+\[
+C_t(i)^{\,1-1/\epsilon}
+=
+\left[z\,P_t^{\,\epsilon-1} P_t(i)^{-\epsilon}\right]^{1-1/\epsilon}.
+\]
+
+Como $1-\tfrac{1}{\epsilon}=\tfrac{\epsilon-1}{\epsilon}$, esto deja
+
+\[
+C_t(i)^{\,1-1/\epsilon}
+=
+z^{\frac{\epsilon-1}{\epsilon}}\, P_t^{\frac{(\epsilon-1)^2}{\epsilon}}\, P_t(i)^{-\epsilon(\epsilon-1)/\epsilon}.
+\]
+
+El exponente del término $P_t(i)$ se simplifica a $1-\epsilon$, por lo que el integrando queda proporcional a $P_t(i)^{1-\epsilon}$.  
+Así, el índice de consumo pasa a ser:
+
+\[
+C_t
+=
+\left[
+z^{\frac{\epsilon-1}{\epsilon}} P_t^{\frac{(\epsilon-1)^2}{\epsilon}}
+\int_0^1 P_t(i)^{1-\epsilon} \, di
+\right]^{\frac{\epsilon}{\epsilon-1}}.
+\]
+
+Como la integral es justamente la que define al nivel de precios agregado, sustituimos:
+
+\[
+\int_0^1 P_t(i)^{1-\epsilon} di
+= P_t^{\,1-\epsilon}.
+\]
+
+Reemplazando esto:
+
+\[
+C_t
+=
+\left[
+z^{\frac{\epsilon-1}{\epsilon}}
+P_t^{\frac{(\epsilon-1)^2}{\epsilon}}
+P_t^{1-\epsilon}
+\right]^{\frac{\epsilon}{\epsilon-1}}.
+\]
+
+Los exponentes de $P_t$ se combinan y simplifican completamente, dejando finalmente:
+
+\[
+C_t
+=
+z\, P_t^{-1}.
+\]
+
+Esto muestra que el consumo agregado se relaciona con el gasto total $z$ y el nivel de precios mediante la identidad
+
+\[
+z = C_t P_t.
+\]
+
+Es decir, el gasto nominal es igual al consumo real multiplicado por el nivel de precios agregado. Con este resultado, la ecuación de gasto total se puede escribir de forma aproximada como
+
+\[
+\int_0^1 P_t(i) C_t(i)\,di \simeq C_t P_t
+\]
+
+Una vez que ya tenemos la identidad clave $z = C_t P_t$, podemos regresar a la expresión previa para cada variedad.  
+Recordemos que antes habíamos obtenido
+
+\[
+C_t(i)= z\,P_t^{\,\epsilon-1} P_t(i)^{-\epsilon}.
+\]
+
+Ahora simplemente sustituimos $z$ por $C_t P_t$:
+
+\[
+C_t(i)
+=
+C_t P_t \, P_t^{\epsilon-1} P_t(i)^{-\epsilon}.
+\]
+
+Al multiplicar $P_t$ por $P_t^{\epsilon-1}$ aparece $P_t^{\epsilon}$, por lo que la expresión se reorganiza así:
+
+\[
+C_t(i)
+=
+C_t \, P_t^{\epsilon} \, P_t(i)^{-\epsilon}.
+\]
+
+Para dejarla en la forma estándar del modelo, factorizamos el precio relativo.  
+Usando que
+
+\[
+P_t^{\epsilon} P_t(i)^{-\epsilon}
+=
+\left( \frac{P_t(i)}{P_t} \right)^{-\epsilon},
+\]
+
+la expresión final queda:
+
+\[
+C_t(i)
+=
+C_t \left( \frac{P_t(i)}{P_t} \right)^{-\epsilon},
+\tag{1}
+\]
+
+Con esto ya tenemos la ecuación de demanda relativa para cada bien diferenciado $i$ con precio $P_t(i)$.  
+El siguiente paso es pasar del problema intratemporal al problema dinámico completo del hogar.
+
+Ahora se asume que el hogar representativo elige trayectorias para consumo agregado y trabajo, $\{C_t, N_t\}_{t\ge 0}$, con el objetivo de maximizar su utilidad intertemporal esperada:
+
+\[
+\max_{\{C_t,\,N_t\}} \; E_0 \left\{ \sum_{t=0}^{\infty} \beta^t U(C_t, N_t) \right\},
+\]
+
+donde $\beta\in(0,1)$ es el factor de descuento subjetivo.
+
+La decisión anterior está condicionada por la restricción presupuestaria vigente 
+en cada periodo: el gasto nominal destinado al consumo agregado, junto con la 
+adquisición de bonos, debe financiarse mediante la riqueza inicial disponible y 
+el ingreso obtenido en el periodo.
+
+\[
+P_t C_t + Q_t B_t \le B_{t-1} + W_t N_t + T_t.
+\]
+
+Aquí $Q_t$ es el precio del bono de un periodo, $B_t$ es la cantidad de bonos comprados al final del periodo $t$, $W_t$ es el salario nominal, y $T_t$ recoge transferencias netas (o impuestos lump-sum, dependiendo del cierre fiscal).
+
+Para avanzar, se especifica una forma funcional estándar para la utilidad, separable en consumo y trabajo:
+
+\[
+U(C_t, N_t)
+=
+\frac{C_t^{1-\sigma}}{1-\sigma}
+-
+\frac{N_t^{1+\varphi}}{1+\varphi}.
+\]
+
+Con esta forma:
+
+- $\sigma>0$ es el coeficiente de aversión relativa al riesgo (o inverso de la elasticidad intertemporal de sustitución del consumo).
+- $\varphi>0$ controla la desutilidad marginal del trabajo, y por tanto la elasticidad de Frisch de la oferta laboral.
+
+A partir de aquí, las condiciones de primer orden del hogar van a generar la ecuación de Euler para consumo y la condición de oferta laboral. Para resolver el problema dinámico del hogar, se construye primero el Lagrangiano intertemporal incorporando la utilidad de cada periodo, la restricción presupuestaria y el multiplicador asociado:
+
+\[
+\mathcal{L}
+=
+E_0\left\{
+\sum_{t=0}^{\infty}
+\beta^t
+\left[
+\frac{C_t^{1-\sigma}}{1-\sigma}
+-
+\frac{N_t^{1+\varphi}}{1+\varphi}
++
+\lambda_t
+\left(
+B_{t-1}+W_tN_t+T_t-P_tC_t-Q_tB_t
+\right)
+\right]
+\right\}.
+\]
+
+A partir de aquí se derivan las condiciones de optimalidad respecto a consumo y trabajo.  
+
+\[
+\frac{\partial \mathcal{L}}{\partial C_t}
+=
+U_{C,t}
+-
+\lambda_t P_t
+=0,
+\]
+
+por lo que:
+\[
+U_{C,t}=\lambda_t P_t.
+\]
+
+Como la utilidad es separable y $U_{C,t}=\beta^t C_t^{-\sigma}$, esto lleva a
+
+\[
+\beta^t C_t^{-\sigma}=\lambda_t P_t.
+\]
+
+Esta ecuación identifica a $\lambda_t$ como el valor de la riqueza medido en términos reales equivale a la utilidad marginal del consumo dividida por el precio.
+
+Del mismo modo, la derivada respecto al trabajo genera:
+
+\[
+\frac{\partial \mathcal{L}}{\partial N_t}
+=
+U_{N,t}
++
+\lambda_t W_t
+=0,
+\]
+
+lo cual implica
+
+\[
+-U_{N,t}=\lambda_t W_t.
+\]
+
+Dado que $U_{N,t}=\beta^t N_t^{\varphi}$, obtenemos
+
+\[
+\beta^t N_t^{\varphi}=\lambda_t W_t.
+\]
+
+
+Dividiendo la condición para $N_t$ entre la condición para $C_t$ se obtiene:
+
+\[
+\frac{\beta^t N_t^{\varphi}}{\beta^t C_t^{-\sigma}}
+=
+\frac{\lambda_t W_t}{\lambda_t P_t}.
+\]
+
+Los factores comunes $\beta^t$ y $\lambda_t$ se cancelan, por lo que queda:
+
+\[
+\frac{N_t^{\varphi}}{C_t^{-\sigma}}
+=
+\frac{W_t}{P_t}.   
+\]
+
+Este cociente en el lado izquierdo corresponde a la tasa marginal de sustitución entre consumo y trabajo: la razón a la cual el hogar está dispuesto a cambiar unidades de trabajo por consumo manteniendo la utilidad constante.  
+En el lado derecho aparece el salario real, $W_t/P_t$, que es justamente la remuneración por trabajar una unidad adicional expresada en términos de bienes de consumo.
+\medskip
+\\Para obtener la ecuación de Euler, ahora es necesario derivar el Lagrangiano respecto a dos variables: el consumo del periodo $t$ y el bono heredado del periodo anterior, $B_{t-1}$.  
+Para ello, se reescribe la Lagrangiana desplazada en el tiempo, de modo que todos los términos queden expresados como funciones de $t+s$:
+
+\[
+\mathcal{L}
+=
+E_0\Bigg\{
+\sum_{s=0}^{\infty}
+\Big[
+\beta^{t+s}
+\left(
+\frac{C_{t+s}^{1-\sigma}}{1-\sigma}
+-
+\frac{N_{t+s}^{1+\varphi}}{1+\varphi}
+\right)
++
+\lambda_{t+s}
+\left(
+B_{t+s-1}
++ W_{t+s}N_{t+s}
++ T_{t+s}
+- P_{t+s}C_{t+s}
+- Q_{t+s}B_{t+s}
+\right)
+\Big]
+\Bigg\}.
+\]
+
+Al representar el Lagrangiano de esta manera, podemos observar cómo $C_t$ y $C_{t+1}$ entran en la función, y cómo los multiplicadores $\lambda_t$ y $\lambda_{t+1}$ se relacionan entre sí.
+
+\medskip
+
+Al derivar con respecto a $C_t$ (lo cual corresponde al caso $s=0$), el único término de utilidad que depende de $C_t$ es el asociado a $\beta^{t} C_t^{1-\sigma}$. Asimismo, dentro de la restricción, $C_t$ aparece multiplicado por $-P_t$. Por lo tanto:
+
+\[
+\frac{\partial \mathcal{L}}{\partial C_t}
+=
+U_{C,t}
+-
+\lambda_t P_t
+=0.
+\]
+
+Como $U_{C,t} = \beta^t C_t^{-\sigma}$, la condición queda:
+
+\[
+\beta^t C_t^{-\sigma}
+=
+\lambda_t P_t.
+\]
+
+\medskip
+
+Cuando $s=1$, la derivada se aplica a las expresiones del periodo $t+1$. La lógica es la misma, solo que evaluada en el periodo siguiente:
+
+\[
+U_{C,t+1}
+=
+\lambda_{t+1} P_{t+1}.
+\]
+
+Con la utilidad marginal:
+
+\[
+U_{C,t+1}=\beta^{t+1}C_{t+1}^{-\sigma},
+\]
+
+obtenemos:
+
+\[
+\beta^{t+1}C_{t+1}^{-\sigma}
+=
+\lambda_{t+1} P_{t+1}.
+\]
+
+Para completar la obtención de la ecuación de Euler, ahora derivamos el Lagrangiano con respecto al bono heredado $B_{t-1}$.  
+Como $B_{t-1}$ aparece únicamente en el término del periodo $t+s$ con signo positivo, la derivada es inmediata:
+
+\[
+\frac{\partial \mathcal{L}}{\partial B_{t-1}}
+=
+\lambda_{t+s}
+-
+\lambda_{t+s-1}Q_{t+s-1}
+=
+0.
+\]
+
+De aquí se obtiene la relación general:
+
+\[
+\lambda_{t+s}
+=
+\lambda_{t+s-1} Q_{t+s-1}.
+\]
+
+Para el caso relevante $s=1$:
+
+\[
+\lambda_{t+1}
+=
+\lambda_t Q_t.
+\]
+
+Esta relación conecta el valor de los recursos en dos periodos consecutivos y es el puente para combinar la condición de optimalidad del consumo presente con la del consumo futuro.
+
+\medskip
+
+
+Recordemos que ya habíamos obtenido:
+
+\[
+U_{C,t} = \lambda_t P_t,
+\qquad
+U_{C,t+1}=\lambda_{t+1} P_{t+1}.
+\]
+
+Sustituyendo $\lambda_{t+1}=\lambda_t Q_t$ en la condición para $t+1$:
+
+\[
+\frac{U_{C,t+1}}{P_{t+1}}
+=
+\lambda_t Q_t.
+\]
+
+Dado que $\lambda_t = \frac{U_{C,t}}{P_t}$, sustituimos también este término:
+
+\[
+\frac{U_{C,t+1}}{P_{t+1}}
+=
+\frac{U_{C,t}}{P_t} Q_t.
+\]
+
+Despejamos $Q_t$:
+
+\[
+Q_t
+=
+\frac{U_{C,t+1}}{U_{C,t}}
+\frac{P_t}{P_{t+1}}.
+\]
+
+Esta es la ecuación intertemporal fundamental del hogar: el precio del bono de un periodo está determinado por la razón entre utilidades marginales de consumo, ajustada por la inflación entre $t$ y $t+1$.
+
+\medskip
+
+Como  
+\[
+U_{C,t} = \beta^t C_t^{-\sigma},
+\qquad
+U_{C,t+1} = \beta^{t+1} C_{t+1}^{-\sigma},
+\]
+la razón se convierte en:
+
+\[
+\frac{U_{C,t+1}}{U_{C,t}}
+=
+\beta
+\left( \frac{C_{t+1}}{C_t} \right)^{-\sigma}.
+\]
+
+Sustituyendo en la expresión para $Q_t$:
+
+\[
+Q_t
+=
+\beta E_t\left[
+\left(\frac{C_{t+1}}{C_t}\right)^{-\sigma}
+\frac{P_t}{P_{t+1}}
+\right].
+\]
+
+Dandonos la ecuación de Euler del modelo:
+
+\[ 
+Q_t
+=
+E_t
+\left\{
+\frac{U_{C,t+1}}{U_{C,t}}
+\frac{P_t}{P_{t+1}}
+\right\}
+=
+\beta E_t\left[
+\left(\frac{C_{t+1}}{C_t}\right)^{-\sigma}
+\frac{P_t}{P_{t+1}}
+\right].
+\]
+
+Y como se planteó en el capítulo 2, la utilidad de los hogares para cada periodo esta dada por:
+
+\[
+U(C_t, N_t; Z_t)
+=
+\begin{cases}
+\left(
+\frac{C_t^{1-\sigma}-1}{1-\sigma}
+-
+\frac{N_t^{1+\varphi}}{1+\varphi}
+\right) Z_t,
+& \text{si } \sigma \neq 1,
+\\[0.4cm]
+\left(
+\log C_t
+-
+\frac{N_t^{1+\varphi}}{1+\varphi}
+\right) Z_t,
+& \text{si } \sigma = 1.
+\end{cases}
+\]
+
+Donde $z_t= \log Z_t$ y sigue un proceso exógeno $AR(1)$: 
+
+\[
+z_t \equiv \log Z_t,
+\qquad
+z_t = \rho_z z_{t-1} + \varepsilon_t^z,
+\quad
+\rho_z \in (0,1).
+\]
+
+Y donde el parámetro $\rho_z$ mide la persistencia del shock: valores altos implican que un cambio en preferencias dura varios periodos.
+
+
+La primera ecuación que se log-linealiza es:
+
+\[
+\frac{N_t^{\varphi}}{C_t^{-\sigma}}
+=
+\frac{W_t}{P_t}.
+\]
+
+Aplicando logaritmos a ambos lados:
+
+\[
+\varphi \ln N_t + \sigma \ln C_t = \ln W_t - \ln P_t.
+\]
+
+Haciendo una expansión de primer orden alrededor del estado estacionario:
+
+\[
+     w_t - p_t= \sigma c_t+\varphi n_t,
+     \tag{2}
+\]
+
+Esta será la versión log-lineal de la condición intratemporal del hogar
+
+La ecuación de Euler en Galí (2015) debe incorporar que la utilidad marginal del consumo está escalada por el shock de preferencias $Z_t$. Como la utilidad tiene la forma
+\[
+U(C_t,N_t;Z_t) = Z_t\left(\frac{C_t^{1-\sigma}-1}{1-\sigma} - \frac{N_t^{1+\varphi}}{1+\varphi}\right),
+\]
+la utilidad marginal del consumo es
+\[
+U_{C,t} = Z_t C_t^{-\sigma}.
+\]
+
+Con esto, la condición intertemporal del hogar queda expresada como
+\[
+Q_t = \beta E_t\left\{
+\left(\frac{C_{t+1}}{C_t}\right)^{-\sigma}
+\frac{Z_{t+1}}{Z_t}
+\frac{P_t}{P_{t+1}}
+\right\}.
+\]
+
+Para obtener su versión log-lineal, tomamos logaritmos en ambos lados:
+\[
+\ln Q_t = \ln\beta 
+- \sigma(\ln C_{t+1}-\ln C_t)
++ (\ln Z_{t+1}-\ln Z_t)
++ (\ln P_t - \ln P_{t+1}).
+\]
+
+Cada uno de estos términos se aproxima mediante una expansión de primer orden alrededor del estado estacionario.  
+Usando $x_t=\ln X_t-\ln \bar X$ para consumo, precios y shocks, la expresión queda:
+\[
+\ln Q_t
+=
+\ln \beta
+- \sigma(c_{t+1}-c_t)
++ (z_{t+1}-z_t)
++ (p_t - p_{t+1}).
+\]
+
+Reordenando:
+\[
+\sigma c_t
+=
+\sigma E_t\{c_{t+1}\}
+- \ln Q_t
++ \ln\beta
+- E_t\{p_{t+1}-p_t\}
++ (z_t - E_t z_{t+1}).
+\]
+
+Ahora usamos las definiciones estándar:
+\[
+i_t \equiv -\ln Q_t,
+\qquad
+\rho \equiv -\ln\beta,
+\qquad
+\pi_{t+1}=p_{t+1}-p_t.
+\]
+
+Sustituyendo:
+\[
+\sigma c_t
+=
+\sigma E_t\{c_{t+1}\}
+- (i_t - \rho - E_t\{\pi_{t+1}\})
++ (z_t - E_t z_{t+1}).
+\]
+
+Finalmente, como el shock sigue 
+\[
+z_t=\rho_z z_{t-1}+\varepsilon_t^z,
+\qquad\Rightarrow\qquad
+E_t z_{t+1} = \rho_z z_t,
+\]
+obtenemos
+\[
+z_t - E_t z_{t+1} = (1-\rho_z)z_t.
+\]
+
+Dividiendo toda la expresión entre $\sigma$:
+\[
+c_t
+=
+E_t\{c_{t+1}\}
+-
+\frac{1}{\sigma}
+\left(
+i_t
+-
+E_t\{\pi_{t+1}\}
+-
+\rho
+\right)
++
+\frac{1}{\sigma}(1-\rho_z) z_t,
+\tag{3}
+\]
+
+Esta condición corresponde a la ecuación de Euler del modelo, en la cual interviene 
+no solo la diferencia entre la tasa nominal y la inflación esperada, sino también 
+un término asociado al shock de preferencias.
+
+Si se desea introducir agregados monetarios dentro del esquema, las condiciones de 
+óptimo pueden ampliarse incorporando una ecuación de demanda por dinero en su versión 
+log-lineal, añadida de manera ad hoc al sistema.
+
+\[
+m_t - p_t = y_t - \eta i_t,
+\tag{4}
+\]
+
+Esta expresión caracteriza la demanda por saldos reales, indicando que la necesidad 
+de liquidez crece conforme aumenta la actividad económica y se reduce cuando la 
+tasa de interés nominal es más elevada.
+
+La caracterización del hogar en el modelo Nuevo Keynesiano establece los 
+cimientos microeconómicos a partir de los cuales se determinan las decisiones 
+de consumo, ahorro y oferta laboral. A través del problema intratemporal se 
+obtiene la demanda óptima por cada variedad de bien, guiada por precios 
+relativos e influida por la elasticidad de sustitución. Posteriormente, el 
+problema intertemporal genera la ecuación de Euler, que vincula consumo 
+presente y futuro mediante expectativas sobre tasas de interés nominales, 
+inflación y perturbaciones en preferencias. De ser necesario, la inclusión 
+ad hoc de una demanda por dinero permite relacionar la liquidez con el nivel 
+de actividad y el costo de oportunidad medido por la tasa de interés. En 
+conjunto, esta sección muestra cómo las decisiones del hogar son la pieza 
+central que conecta precios, producción y política monetaria dentro del marco 
+teórico, permitiendo posteriormente integrar la dinámica nominal y real del 
+modelo.
+
+\subsection{Empresas}
+La sección correspondiente a las empresas desarrolla el lado ofertante del 
+modelo, incorporando tanto la estructura de mercado con bienes diferenciados 
+como el mecanismo de fijación nominal de precios. Las firmas operan bajo 
+competencia monopolística, lo que significa que cada una produce una 
+variedad específica y fija su propio precio sujeto a una curva de demanda. 
+La presencia de rigidez nominal —implementada mediante el esquema de 
+fija
+
+Supuestos:
+
+\begin{itemize}
+    \item Existe un continuo de empresas indexadas por $i \in [0, 1]$.
+    
+    \item Cada firma produce un bien diferenciado, pero todas utilizan la misma tecnología de producción, dada por (Esta es la ecucación $(5)$ que se maneja en el Galí (2015)).
+    \[
+    Y_t(i) = A_t N_t(i)^{\,1-\alpha},
+    \tag{5}
+    \]
+    donde $A_t$ representa el nivel de tecnología, común a todas las firmas.
+    
+    \item La tecnología $A_t$ evoluciona exógenamente según el proceso autorregresivo.
+    \[
+    a_t = \rho_a a_{t-1} + \varepsilon_t^{a},
+    \qquad \rho_a \in [0,1],
+    \tag{6}
+    \]
+    donde $a_t = \log A_t$.
+    
+    \item Cada firma enfrenta una misma función de demanda isoelástica para su bien, como se estableció en la ecuación correspondiente (ver ecuación $(5)$ del texto base).
+    
+    \item El nivel agregado de precios, $P_t$, y el índice agregado de consumo, $C_t$, se toman como dados por cada firma al momento de fijar precios.
+    
+    \item Siguiendo el mecanismo de fijación de precios de Calvo (1983), en cada periodo cada firma puede reajustar su precio únicamente con probabilidad $(1-\theta)$, mientras que una fracción $\theta$ mantiene el precio anterior sin cambios. Como resultado, la duración promedio de un precio es
+    \[
+    \frac{1}{1-\theta}
+    \]
+    por lo que el parámetro $\theta$ actúa como un índice natural del grado de rigidez nominal en los precios.
+\end{itemize}
+
+\subsubsection{Dinámica de precios agregados}
+Dadas estas condiciones y sobretodo, apoyandonos en el último supuesto, que hace referencia a la forma de fijación de precios a la Calvo, es que podemos introducir la inflación, para la cual decimos:
+
+\begin{itemize}
+    \item Sea $S(t) \subset [0,1]$ el conjunto de firmas que no reoptimizan su precio en el periodo $t$, y supongamos que todas las firmas que sí reajustan el precio eligen un precio idéntico $P_t^{\ast}$. Bajo estas condiciones, el nivel agregado de precios puede reexpresarse de la siguiente manera:
+\end{itemize}
+
+\[
+P_t = 
+\left\{
+\int_{S(t)} \left(P_{t-1}(i)\right)^{1-\epsilon} \, di 
+\;+\;
+(1-\theta)\left(P_t^{\ast}\right)^{1-\epsilon}
+\right\}^{\frac{1}{1-\epsilon}}
+\]
+
+dado que las firmas que no reajustan mantienen su precio del periodo anterior $P_{t-1}(i)$, mientras que la fracción $(1-\theta)$ que sí reajusta escoge el precio común $P_t^{\ast}$.
+
+Como la medida del conjunto $S(t)$ es $\theta$, podemos reescribir la expresión como
+
+\[
+P_t^{\,1-\epsilon}
+=
+\theta\,P_{t-1}^{\,1-\epsilon}
++
+(1-\theta)\left(P_t^{\ast}\right)^{1-\epsilon},
+\]
+
+y por tanto el nivel agregado de precios queda expresado como
+
+\[
+P_t
+=
+\left[
+\theta P_{t-1}^{\,1-\epsilon}
++
+(1-\theta)(P_t^{\ast})^{1-\epsilon}
+\right]^{\frac{1}{1-\epsilon}}.
+\]
+
+A partir de la expresión de agregación de precios bajo Calvo que obtuvimos antes,
+
+\[
+P_t^{\,1-\epsilon}
+=
+\theta P_{t-1}^{\,1-\epsilon}
++
+(1-\theta)(P_t^{\ast})^{1-\epsilon},
+\]
+
+podemos dividir ambos lados entre $P_{t-1}^{\,1-\epsilon}$ para expresar todo en términos relativos:
+
+\[
+\left(\frac{P_t}{P_{t-1}}\right)^{1-\epsilon}
+=
+\theta
++
+(1-\theta)\left(\frac{P_t^{\ast}}{P_{t-1}}\right)^{1-\epsilon}.
+\]
+
+Definiendo inflación bruta como $\Pi_t \equiv \frac{P_t}{P_{t-1}}$, se reescribe como :
+
+\[
+\Pi_t^{\,1-\epsilon}
+=
+\theta
++
+(1-\theta)\left(\frac{P_t^{\ast}}{P_{t-1}}\right)^{1-\epsilon},
+\tag{7}
+\]
+
+El objetivo ahora es linealizar esta relación alrededor de un estado estacionario de inflación cero. Eso implica:
+
+\[
+P_t = P_{t-1} = P,\qquad P_t^{\ast}=P,\qquad \Pi_t=\Pi=1.
+\]
+
+Tomamos logaritmos en ambos lados:
+
+\[
+(1-\epsilon)\ln \Pi_t
+=
+\ln\!\left[
+\theta
++
+(1-\theta)\left(\frac{P_t^{\ast}}{P_{t-1}}\right)^{1-\epsilon}
+\right].
+\]
+
+Como estamos alrededor de $\Pi=1$, usamos que $\ln \Pi_t \approx \Pi_t-1=\pi_t$, donde $\pi_t$ es inflación neta.  
+Del lado derecho hacemos una expansión de primer orden alrededor de $\frac{P_t^{\ast}}{P_{t-1}}=1$. La derivada de la función interna respecto a $\frac{P_t^{\ast}}{P_{t-1}}$ evaluada en el estado estacionario deja el término proporcional a $(1-\theta)(1-\epsilon)$. Con eso queda:
+
+\[
+(1-\epsilon)\pi_t
+=
+(1-\theta)(1-\epsilon)
+\left(\frac{P_t^{\ast}}{P_{t-1}}-1\right).
+\]
+
+Cancelando el factor común $(1-\epsilon)$ en ambos lados:
+
+\[
+\pi_t
+=
+(1-\theta)
+\left(\frac{P_t^{\ast}}{P_{t-1}}-1\right).
+\]
+
+Ahora solo reescribimos el precio relativo como diferencia en niveles:
+
+\[
+\frac{P_t^{\ast}}{P_{t-1}}-1
+=
+\frac{P_t^{\ast}-P_{t-1}}{P_{t-1}}.
+\]
+
+Y si usamos la notación en logaritmos $p_t^{\ast}=\ln P_t^{\ast}$ y $p_{t-1}=\ln P_{t-1}$, esta linealización equivale a:
+
+\[
+\pi_t = (1-\theta)\,(p_t^{\ast}-p_{t-1}),
+\tag{8}
+\]
+De manera equivalente, reordenando términos, se obtiene:
+
+\[
+p_t = \theta\, p_{t-1} + (1-\theta)\, p_t^{\ast},
+\]
+
+En términos logarítmicos, el nivel de precios presente puede interpretarse como 
+un promedio ponderado entre el precio agregado del periodo previo y el nuevo 
+precio fijado por aquellas firmas que reoptimizan. Las ponderaciones vienen 
+dadas por la proporción de empresas que mantienen su precio sin cambio, $\theta$, 
+y la fracción que ajusta, $(1-\theta)$.
+
+Las expresiones anteriores permiten ver que las fluctuaciones en el nivel general 
+de precios provienen de que las firmas con capacidad de reajuste en un periodo 
+establecen un precio distinto al promedio heredado. En consecuencia, para 
+comprender la trayectoria de la inflación es necesario estudiar qué factores 
+influyen en la decisión de fijación de precios por parte de las firmas, tema que 
+se desarrolla en la sección siguiente.
+
+\subsubsection{Fijación óptima del precio}
+Una firma que puede reoptimizar en el periodo $t$ elegirá el precio $P_t^{\ast}$ que maximiza el valor presente de los beneficios que generará mientras dicho precio permanezca vigente, esto corresponde a resolver el siguiente problema:
+
+\[
+\max_{P_t^{\ast}}
+\sum_{k=0}^{\infty}
+\theta^{k}
+E_t
+\left\{
+\Lambda_{t,t+k}
+\frac{1}{P_{t+k}}
+\left[
+P_t^{\ast} Y_{t+k|t}
+-
+C_{t+k}\big(Y_{t+k|t}\big)
+\right]
+\right\},
+\]
+
+que, a su vez, esta sujeto a la secuencia de funciones de demanda.
+
+\[
+Y_{t+k|t}
+=
+\left(
+\frac{P_t^{\ast}}{P_{t+k}}
+\right)^{-\epsilon}
+C_{t+k},
+\tag{9}
+\]
+
+para $k = 0, 1, 2, \ldots$
+
+\medskip
+
+Aquí, $\Lambda_{t,t+k} \equiv \beta^{k}\,\frac{U_{C,t+k}}{U_{C,t}}$ es el factor estocástico de descuento del hogar, $C_{t+k}(\cdot)$ es la función de costo nominal de producción, y $Y_{t+k|t}$ denota la cantidad producida en el periodo $t+k$ por una firma que reajustó su precio por última vez en el periodo $t$.
+
+Es importante notar que se asume implícitamente que la firma siempre enfrenta la demanda por su bien al precio vigente que fijó en el periodo $t$. Esta hipótesis, mantenida a lo largo del análisis, requiere que el margen promedio de precios sea lo suficientemente grande y/o que los desplazamientos en la demanda generados por las distintas perturbaciones no sean demasiado fuertes.
+
+Lo que sigue es la derivación de la condición de primer orden asociada al problema anterior. Para ello, sustituimos la restricción de demanda dentro de la función objetivo:
+
+\[
+\max_{P_t^{\ast}}
+\sum_{k=0}^{\infty}
+\theta^{k}
+E_t
+\left\{
+Q_{t,t+k}
+\left[
+P_t^{\ast}
+\left(\frac{P_t^{\ast}}{P_{t+k}}\right)^{-\epsilon}
+C_{t+k}
+-
+\Psi_{t+k}\big(Y_{t+k|t}\big)
+\right]
+\right\},
+tag{10}
+\]
+
+lo cual puede reescribirse como
+
+\[
+\max_{P_t^{\ast}}
+\sum_{k=0}^{\infty}
+\theta^{k}
+E_t
+\left\{
+Q_{t,t+k}
+\left[
+\left(P_t^{\ast}\right)^{1-\epsilon}
+P_{t+k}^{\,\epsilon}
+C_{t+k}
+-
+\Psi_{t+k}\big(Y_{t+k|t}\big)
+\right]
+\right\}.
+\]
+
+Tomando la derivada con respecto a $P_t^{\ast}$, se obtiene:
+
+\[
+\frac{\partial}{\partial P_t^{\ast}}
+=
+\sum_{k=0}^{\infty}
+\theta^{k}
+E_t
+\left\{
+Q_{t,t+k}
+\left[
+(1-\epsilon)
+\left(\frac{P_t^{\ast}}{P_{t+k}}\right)^{-\epsilon}
+C_{t+k}
+-
+\frac{\partial \Psi_{t+k}}{\partial Y_{t+k|t}}
+\frac{\partial Y_{t+k|t}}{\partial P_t^{\ast}}
+\right]
+\right\}.
+\]
+
+Teniendo en cuenta que
+\[
+Y_{t+k|t}
+=
+\left(\frac{P_t^{\ast}}{P_{t+k}}\right)^{-\epsilon} C_{t+k},
+\qquad
+\frac{\partial Y_{t+k|t}}{\partial P_t^{\ast}}
+=
+-\epsilon
+\left(\frac{P_t^{\ast}}{P_{t+k}}\right)^{-\epsilon-1}
+\frac{1}{P_{t+k}} C_{t+k},
+\]
+
+la expresión anterior se simplifica sucesivamente como:
+
+\[
+\sum_{k=0}^{\infty}
+\theta^{k}
+E_t
+\left\{
+Q_{t,t+k}
+\left[
+(1-\epsilon)Y_{t+k|t}
+-
+\psi_{t+k|t}
+\left(-\epsilon\right)
+\frac{1}{P_{t+k}}
+\left(\frac{P_t^{\ast}}{P_{t+k}}\right)^{-\epsilon}
+C_{t+k}
+\right]
+\right\},
+\]
+
+luego como
+
+\[
+\sum_{k=0}^{\infty}
+\theta^{k}
+E_t
+\left\{
+Q_{t,t+k}
+\left[
+(1-\epsilon)Y_{t+k|t}
+-
+\psi_{t+k|t}
+\epsilon
+\frac{Y_{t+k|t}}{P_t^{\ast}}
+\right]
+\right\},
+\]
+
+y reorganizando términos:
+
+\[
+\sum_{k=0}^{\infty}
+\theta^{k}
+E_t
+\left\{
+Q_{t,t+k}
+Y_{t+k|t}
+\left[
+P_t^{\ast}
+-
+\frac{\epsilon}{\epsilon-1}
+\psi_{t+k|t}
+\right]
+\right\}.
+\]
+
+Finalmente llegamos a la condición de primer orden:
+
+\[
+\sum_{k=0}^{\infty}
+\theta^{k}
+E_t
+\left\{
+Q_{t,t+k}
+Y_{t+k|t}
+\left(
+P_t^{\ast}
+-
+\mathcal{M}\,\psi_{t+k|t}
+\right)
+\right\}
+=
+0
+\]
+
+donde usaremos $\mathcal{M} = \frac{\epsilon}{\epsilon-1}$ para representar el markup bajo competencia monopolística e igual, donde 
+\[
+\psi_{t+k|t} \equiv \frac{\partial \Psi_{t+k}}{\partial Y_{t+k|t}}
+\]
+representa el costo marginal nominal en el periodo $t+k$ para una firma que reajustó su precio por última vez en el periodo $t$, \\Si no hubiera rigideces nominales (esto es, si $\theta = 0$), la condición de primer orden anterior colapsaría a la regla óptima de fijación de precios bajo precios flexibles, dada por
+
+\[
+P_t^{\ast} = \mathcal{M}\,\psi_{t|t},
+\]
+
+lo cual permite interpretar a $\mathcal{M}$ como el mark-up deseado en ausencia de restricciones sobre la frecuencia del ajuste de precios.
+
+\medskip
+
+Ahora, dividimos la condición de primer orden obtenida anteriormente entre $P_{t-1}$ y definimos
+\[
+\Pi_{t,t+k} \equiv \frac{P_{t+k}}{P_t},
+\]
+a fin de expresar todas las variables en términos relativos al precio agregado vigente.
+\medskip
+
+Podemos reescribir la condición de primer orden de la siguiente manera:
+
+\[
+\sum_{k=0}^{\infty}
+\theta^{k} E_t 
+\left\{
+Q_{t,t+k} Y_{t+k|t}
+\left(
+P_t^{\ast} - \mathcal{M}\,\psi_{t+k|t}
+\right)
+\right\}
+=0,
+\]
+
+y dividiendo todo entre $P_{t-1}$ se obtiene:
+
+\[
+\sum_{k=0}^{\infty}
+\theta^{k} E_t 
+\left\{
+Q_{t,t+k} Y_{t+k|t}
+\left(
+\frac{P_t^{\ast}}{P_{t-1}}
+-
+\mathcal{M}\,
+\frac{\psi_{t+k|t}}{P_{t+k}}
+\frac{P_{t+k}}{P_{t-1}}
+\right)
+\right\}
+=0.
+\]
+
+Usando la definición 
+\[
+\Pi_{t-1,t+k} \equiv \frac{P_{t+k}}{P_{t-1}},
+\]
+la expresión anterior se transforma en:
+
+\[
+\sum_{k=0}^{\infty}
+\theta^{k} E_t 
+\left\{
+Q_{t,t+k} Y_{t+k|t}
+\left[
+\frac{P_t^{\ast}}{P_{t-1}}
+-
+\mathcal{M}\,
+MC_{t+k|t}\,
+\Pi_{t-1,t+k}
+\right]
+\right\}
+=0,
+\tag{12}
+\]
+
+donde 
+\[
+MC_{t+k|t} \equiv \frac{\psi_{t+k|t}}{P_{t+k}}
+\]
+es el costo marginal real en el periodo $t+k$ para una firma que reajustó su precio en el periodo $t$.
+
+\medskip
+
+En el estado estacionario se cumplen las siguientes igualdades:
+
+\[
+\frac{P_t^{\ast}}{P_{t-1}} = 1,
+\qquad
+\Pi_{t-1,t+k} = 1.
+\]
+
+Además, si el nivel de precios es constante en estado estacionario, entonces $P_t^{\ast} = P_{t} = P$, lo cual implica que $Y_{t+k|t} = Y$ y $MC_{t+k|t}=MC$, es decir, todas las firmas producen la misma cantidad y enfrentan el mismo costo marginal real. Bajo precios constantes, esto implica:
+
+\[
+MC = \frac{1}{\mathcal{M}}.
+\]
+
+\medskip
+
+Por otra parte, recordando la ecuación de Euler:
+
+\[
+Q_{t,t+k}
+=
+\beta^{k}
+E_t
+\left\{
+\left(\frac{C_{t+k}}{C_t}\right)^{-\sigma}
+\frac{P_t}{P_{t+k}}
+\right\},
+\]
+
+en estado estacionario esto se reduce a:
+
+\[
+Q_{t,t+k} = \beta^{k}.
+\]
+
+\medskip
+
+Por lo tanto, la expansión de Taylor de primer orden alrededor del estado estacionario con inflación cero se deriva a partir de estas relaciones estacionarias.
+
+Recordando la ecuación de Euler en $(7)$,
+
+\[
+Q_{t,t+k} = \beta^{k} E_t \left\{ 
+\left(\frac{C_{t+k}}{C_t}\right)^{-\sigma}
+\frac{P_t}{P_{t+k}}
+\right\},
+\]
+
+encontramos que, en estado estacionario, esta expresión se reduce a $Q_{t,t+k}=\beta^{k}$.
+
+Por lo tanto, la expansión de Taylor de primer orden de la ecuación $(12)$ alrededor del estado estacionario con inflación cero es la siguiente:
+
+\[
+\sum_{k=0}^{\infty} 
+\theta^{k} E_t 
+\left\{
+Q_{t,t+k} Y_{t+k|t}
+\left(
+\frac{P_t^{\ast}}{P_{t-1}} 
+- \mathcal{M}\cdot MC_{t+k|t} \cdot \Pi_{t-1,t+k}
+\right)
+\right\}=0,
+\]
+
+lo cual, usando que $Q_{t,t+k}=\beta^{k}$, se convierte en:
+
+\[
+\sum_{k=0}^{\infty}
+\theta^{k} \beta^{k} E_t 
+\left\{
+Y_{t+k|t}
+\left(
+\frac{P_t^{\ast}}{P_{t-1}}
+\right)
+\right\}
+=
+\sum_{k=0}^{\infty}
+\theta^{k} \beta^{k} E_t
+\left\{
+Y_{t+k|t}
+\cdot 
+\mathcal{M}\cdot MC_{t+k|t} \cdot \Pi_{t-1,t+k}
+\right\}.
+\]
+
+Dado que la linealización implica 
+\[
+p_t^{\ast} - p_{t-1} \approx \ln\left(\frac{P_t^{\ast}}{P_{t-1}}\right),
+\]
+obtenemos:
+
+\[
+\sum_{k=0}^{\infty}
+\theta^{k} \beta^{k} Y
+\left(
+p_t^{\ast} - p_{t-1}
+\right)
+=
+\sum_{k=0}^{\infty}
+\theta^{k} \beta^{k} Y
+\left(
+\ln \mathcal{M}
++ mc_{t+k|t}
++ p_{t+k} - p_{t-1}
+\right).
+\]
+
+Agrupando términos:
+
+\[
+(p_t^{\ast} - p_{t-1})
+=
+(1-\beta\theta)
+\sum_{k=0}^{\infty}
+(\beta\theta)^{k}
+\left(
+\ln \mathcal{M}
++
+mc_{t+k|t}
++
+p_{t+k}
+-
+p_{t-1}
+\right).
+\]
+
+En el último paso se utiliza el hecho de que para $|L|<1$:
+
+\[
+\sum_{k=0}^{\infty} L^{k} = \frac{1}{1-L},
+\qquad
+(1-\beta\theta)\sum_{k=0}^{\infty}(\beta\theta)^{k}=1.
+\]
+
+Por tanto, la expresión final para el precio óptimo es:
+
+\[
+p_t^{\ast}
+=
+\ln \mathcal{M}
++
+(1-\beta\theta)
+\sum_{k=0}^{\infty}
+(\beta\theta)^{k}
+E_t
+\left\{
+mc_{t+k|t}
++
+p_{t+k}
+\right\},
+\tag{A}
+\]
+donde $mc_{t+k|t}$ denota el \emph{log} del costo marginal real y $p_{t+k}$ el \emph{log} del nivel de precios agregado.
+
+Ahora, reescribimos $mc_{t+k|t} + p_{t+k}$ en función del \emph{costo marginal nominal}.  
+Por definición,
+
+\[
+MC_{t+k|t} \equiv \frac{\Psi_{t+k|t}}{P_{t+k}},
+\]
+
+es decir, el costo marginal real es el costo marginal nominal $\Psi_{t+k|t}$ dividido entre el nivel de precios $P_{t+k}$.  
+Tomando logaritmos y linealizando alrededor del estado estacionario:
+
+\[
+mc_{t+k|t} = \psi_{t+k|t} - p_{t+k},
+\]
+
+donde $\psi_{t+k|t} \equiv \log \Psi_{t+k|t}$.
+
+De aquí se sigue inmediatamente que
+
+\[
+mc_{t+k|t} + p_{t+k}
+=
+\psi_{t+k|t}.
+\]
+
+Sustituyendo esto en la expresión (A), obtenemos
+
+\[
+p_t^{\ast}
+=
+\ln \mathcal{M}
++
+(1-\beta\theta)
+\sum_{k=0}^{\infty}
+(\beta\theta)^k
+E_t\{\psi_{t+k|t}\}.
+\]
+
+Si definimos $\mu \equiv \log \mathcal{M}$ como el \emph{log} del mark-up deseado, la ecuación anterior se puede escribir :
+
+\[
+p_t^{\ast}
+=
+\mu
++
+(1-\beta\theta)
+\sum_{k=0}^{\infty}
+(\beta\theta)^k
+E_t\{\psi_{t+k|t}\},
+\tag{11}
+\]
+
+Por lo tanto, y en la medida en que los precios sean rígidos ($\theta>0$), las firmas fijan 
+sus precios de manera intertemporal, es decir, con una lógica hacia adelante (forward looking). En particular, 
+cada firma elige un precio que corresponde a su \emph{markup} deseado aplicado sobre un 
+promedio ponderado de sus costos marginales nominales actuales y esperados, donde los pesos 
+son proporcionales a la probabilidad de que ese precio continúe vigente en cada horizonte 
+futuro, $\theta^{k}$, multiplicada por el factor de descuento acumulado, $\beta^{k}$.
+
+\noindent\textbf{Conclusión e interpretación económica: Fijación óptima del precio}\\[4pt]
+La sección de fijación óptima del precio muestra que, bajo el esquema de 
+rigideces nominales tipo Calvo, las firmas que pueden reajustar su precio lo 
+hacen considerando no solo su costo marginal actual, sino también los costos 
+y condiciones de demanda esperadas en el futuro. Esto se debe a que el 
+precio fijado permanece vigente durante varios periodos en promedio, por lo 
+que la decisión óptima incorpora expectativas intertemporales. 
+
+Económicamente, esto implica que la inflación no responde de manera inmediata 
+y completa a variaciones en costos o en la política monetaria, sino que lo hace 
+gradualmente conforme más firmas logran actualizar sus precios. De este modo, la 
+fijación óptima del precio es el mecanismo central que vincula costos marginales, 
+inflación y la persistencia de los efectos reales de la política monetaria en 
+el corto plazo.
+
+\subsection{Equilibrio}
+En el mercado de bienes, el equilibrio se alcanza cuando la producción de cada 
+variedad coincide exactamente con su demanda. Como en este marco teórico el 
+consumo constituye la única fuente de absorción, la condición necesaria es que 
+la cantidad ofrecida iguale al consumo correspondiente
+
+\[
+Y_t(i) = C_t(i)
+\qquad \text{para todo } i \in [0,1] \text{ y para todo } t.
+\]
+Definiendo la producción agregada como
+
+\[
+Y_t \equiv 
+\left(
+\int_{0}^{1} 
+Y_t(i)^{\,1-\frac{1}{\varepsilon}}\, di
+\right)^{\frac{\varepsilon}{\varepsilon-1}},
+\]
+
+se sigue que en equilibrio.
+
+\[
+Y_t = C_t,
+\tag{12}
+\]
+
+es decir, la producción total debe igualar al consumo agregado en todo periodo.
+
+Dado que el consumo total $C_t$ equivale a la demanda agregada de bienes, su 
+dinámica viene dada por la ecuación de Euler del hogar. Al combinar dicha 
+relación con la identidad $Y_t = C_t$, se obtiene una formulación del producto 
+en términos logarítmicos y expresado como desviación respecto a su estado 
+estacionario.
+
+\[
+y_t 
+= E_t\{y_{t+1}\}
+- \frac{1}{\sigma}
+\left( i_t - E_t\{\pi_{t+1}\} - \rho \right)
++ \frac{1}{\sigma}(1-\rho_z) z_t.
+\tag{13}
+\]
+
+Esta ecuación puede resolverse hacia adelante, dando
+
+\[
+y_t
+=
+\frac{1}{\sigma} z_t
+-
+\frac{1}{\sigma}
+\sum_{k=0}^{\infty}
+E_t\{
+i_{t+k} - E_{t+k}\{\pi_{t+k+1}\} - \rho
+\}
++
+\lim_{T\to\infty} E_t\{y_{t+T}\}.
+\]
+
+En consecuencia, un shock externo sólo modificará el nivel de producción cuando 
+se cumpla alguna de las siguientes situaciones:  
+(i) el shock modifique la preferencia intertemporal mediante el término $z_t$;  
+(ii) el impacto tenga carácter permanente sobre el producto; o  
+(iii) genere una brecha entre la tasa de interés real y la tasa de descuento 
+subjetiva del hogar —ya sea en el presente o en expectativas futuras—.
+
+
+\medskip
+
+En cuanto al mercado laboral, la condición de equilibrio requiere que la demanda total de trabajo sea igual al empleo agregado:
+
+\[
+N_t = \int_{0}^{1} N_t(i)\, di.
+\]
+
+Suponiendo una función de producción Cobb–Douglas para cada firma,
+
+\[
+Y_t(i) = A_t\,N_t(i)^{\,1-\alpha},
+\]
+
+podemos despejar el empleo por firma:
+
+\[
+N_t(i) 
+= 
+\left[
+\frac{Y_t(i)}{A_t}
+\right]^{\frac{1}{1-\alpha}},
+\]
+
+y, al integrar sobre todas las firmas, se obtiene la demanda agregada de trabajo:
+
+\[
+N_t
+=
+\int_{0}^{1}
+\left[
+\frac{Y_t(i)}{A_t}
+\right]^{\frac{1}{1-\alpha}} di.
+\]
+
+Estas ecuaciones sintetizan el vínculo entre el equilibrio del mercado de bienes, 
+la ecuación de Euler, la asignación del consumo entre variedades y la función 
+de producción de las firmas. En conjunto, permiten comprender cómo la oferta, 
+la demanda y el empleo reaccionan ante cambios en precios, variaciones en la 
+tasa de interés y perturbaciones externas.
+
+Usando la última expresión obtenida para el empleo por firma, podemos sustituir $Y_t(i)$ desde la ecuación de producción agregada , lo cual nos da:
+
+\[
+N_t 
+= 
+\int_0^1 
+\left[
+\left(\frac{P_t(i)}{P_t}\right)^{-\varepsilon} 
+Y_t
+\frac{1}{A_t}
+\right]^{\frac{1}{1-\alpha}}
+di
+\]
+
+\[
+=
+\left(
+\frac{Y_t}{A_t}
+\right)^{\frac{1}{1-\alpha}}
+\int_0^1
+\left[
+\frac{P_t(i)}{P_t}
+\right]^{\frac{-\varepsilon}{1-\alpha}}
+di.
+\]
+
+Ahora podemos log-linearizar esta expresión para el empleo agregado.  
+Escribimos:
+
+\[
+N_t
+=
+\left(
+\frac{Y_t}{A_t}
+\right)^{\frac{1}{1-\alpha}}
+\left[
+\int_0^1
+\left(
+\frac{P_t(i)}{P_t}
+\right)^{\frac{-\varepsilon}{1-\alpha}}
+di
+\right].
+\]
+
+Elevando ambos lados a la potencia $1-\alpha$ se obtiene:
+
+\[
+N_t^{\,1-\alpha}
+=
+\frac{Y_t}{A_t}
+\left[
+\int_0^1
+\left(
+\frac{P_t(i)}{P_t}
+\right)^{\frac{-\varepsilon}{1-\alpha}}
+di
+\right]^{1-\alpha}.
+\]
+
+Tomando logaritmos y linealizando alrededor del estado estacionario:
+
+\[
+(1-\alpha)\ln N_t
+=
+\ln Y_t - \ln A_t
++ (1-\alpha)
+\ln
+\left[
+\int_0^1
+\left(
+\frac{P_t(i)}{P_t}
+\right)^{\frac{-\varepsilon}{1-\alpha}}
+di
+\right].
+\]
+
+Restando la versión estacionaria:
+
+\[
+(1-\alpha)(n_t - n)
+=
+\frac{1}{Y}(Y_t - Y)
+-
+\frac{1}{A}(A_t - A)
++
+(1-\alpha)
+\ln
+\left[
+\int_0^1
+\left(
+\frac{P_t(i)}{P_t}
+\right)^{\frac{-\varepsilon}{1-\alpha}}
+di
+\right].
+\]
+
+Definiendo el término de dispersión de precios:
+
+\[
+d_t
+\equiv
+(1-\alpha)
+\ln
+\left[
+\int_0^1
+\left(
+\frac{P_t(i)}{P_t}
+\right)^{\frac{-\varepsilon}{1-\alpha}}
+di
+\right],
+\]
+
+la ecuación se simplifica a:
+
+\[
+(1-\alpha)n_t = y_t - a_t + d_t.
+\]
+
+donde 
+\[
+d_t = (1-\alpha)\ln\left[\int_0^{1}\left(\frac{P_t(i)}{P_t}\right)^{\frac{-\varepsilon}{1-\alpha}}di\right]
+\]
+puede ignorarse, como se mostrará a continuación. De este modo, la condición de equilibrio log-linealizada para el mercado laboral se reduce a:
+
+\[
+(1-\alpha)n_t = y_t - a_t,
+\qquad 
+n_t = \frac{y_t - a_t}{1-\alpha}
+\]
+
+En la formulación de $d_t$, la integral puede interpretarse como un indicador de 
+la heterogeneidad de precios entre distintas firmas. En torno al estado estacionario 
+con inflación nula, tal dispersión resulta insignificante y, bajo una aproximación de 
+Taylor de primer orden, el término $d_t$ se aproxima a cero.
+
+
+
+Recordemos que:
+
+\[
+d_t = (1-\alpha)\ln\left[\int_0^{1}\left(\frac{P_t(i)}{P_t}\right)^{\frac{-\varepsilon}{1-\alpha}}di\right]
+\]
+
+Debemos analizar la integral
+
+\[
+\int_0^{1}\left(\frac{P_t(i)}{P_t}\right)^{\frac{-\varepsilon}{1-\alpha}}di.
+\]
+
+Para hacerlo, comenzamos con la expresión anterior y redifininermos el índice de precios:
+
+\[
+P_t = 
+\left[
+\int_{0}^{1} 
+P_t(i)^{\,1-\varepsilon} \, di
+\right]^{\frac{1}{1-\varepsilon}}
+\]
+
+A partir de esta expresión, podemos escribir:
+
+\[
+1
+=
+\int_{0}^{1}
+\left[
+\frac{P_t(i)}{P_t}
+\right]^{\,1-\varepsilon}
+di,
+\]
+
+lo cual equivale a:
+
+\[
+1
+=
+\int_{0}^{1}
+\exp\left\{
+\ln\left[
+\left(\frac{P_t(i)}{P_t}\right)^{1-\varepsilon}
+\right]
+\right\} di,
+\]
+
+y, por tanto:
+
+\[
+1
+=
+\int_{0}^{1}
+\exp\left[
+(1-\varepsilon)\,
+\bigl(\ln P_t(i) - \ln P_t\bigr)
+\right] di.
+\]
+
+Recordemos que la expansión de Taylor de segundo orden es
+
+\[
+f(x)
+=
+f(\bar{x})
++ f'(\bar{x})(x-\bar{x})
++ \frac{1}{2} f''(\bar{x})(x-\bar{x})^{2},
+\]
+
+y que, en estado estacionario, se cumple que  
+\(P_t(i) = \bar{P}_t = P\) y, por tanto,  
+\(\ln P_t(i) = \ln \bar{P}_t = \ln P\).  
+\medskip
+
+Apliquemos ahora la expansión de Taylor de segundo orden a la expresión
+
+\[
+f(x) = \int_{0}^{1} \exp\!\big[(1-\varepsilon)(\ln P_t(i)-\ln P_t)\big]\, di.
+\]
+
+Evaluamos primero los términos necesarios:
+
+\[
+f(\bar{x})
+=
+\int_{0}^{1} \exp\!\big[(1-\varepsilon)(\ln P_t - \ln P_t)\big] di
+=
+\int_{0}^{1} 1\, di
+= 1.
+\]
+
+El primer derivado con respecto a $\ln P_t(i)$ es:
+
+\[
+f'(x)
+=
+\frac{\partial}{\partial \ln P_t(i)}
+\int_{0}^{1}\exp\!\big[(1-\varepsilon)(\ln P_t(i)-\ln P_t)\big]\, di
+=
+\int_{0}^{1}
+\exp\!\big[(1-\varepsilon)(\ln P_t(i)-\ln P_t)\big]\,(1-\varepsilon)\, di.
+\]
+
+Evaluado en el estado estacionario $P_t(i)=P_t$ :
+
+\[
+f'(\bar{x})
+=
+(1-\varepsilon)\int_{0}^{1} \exp(0)\, di
+= (1-\varepsilon).
+\]
+
+El segundo derivado es:
+
+\[
+f''(x)
+=
+\frac{\partial^{2}}{\partial [\ln P_t(i)]^{2}}
+\int_{0}^{1}\exp\!\big[(1-\varepsilon)(\ln P_t(i)-\ln P_t)\big]\, di
+=
+\int_{0}^{1}
+\exp\!\big[(1-\varepsilon)(\ln P_t(i)-\ln P_t)\big]\,(1-\varepsilon)^{2}\, di.
+\]
+
+Y en el estado estacionario:
+
+\[
+f''(\bar{x})
+=
+(1-\varepsilon)^{2}
+\int_{0}^{1} \exp(0)\, di
+=
+(1-\varepsilon)^{2}.
+\]
+
+\medskip
+
+\noindent
+Sustituyendo ahora estos valores en la expansión de Taylor de segundo orden:
+
+\[
+1
+=
+f(\bar{x})
++
+f'(\bar{x})
+\int_{0}^{1} [\ln P_t(i)-\ln P_t]\, di
++
+\frac{1}{2}
+f''(\bar{x})
+\int_{0}^{1} [\ln P_t(i)-\ln P_t]^{2}\, di.
+\]
+
+Es decir,
+
+\[
+1
+=
+1
++
+(1-\varepsilon)\int_{0}^{1} [\ln P_t(i)-\ln P_t]\, di
++
+\frac{(1-\varepsilon)^{2}}{2}
+\int_{0}^{1} [\ln P_t(i)-\ln P_t]^{2}\, di.
+\]
+
+Eliminando el primer “1” de ambos lados:
+
+\[
+0
+=
+(1-\varepsilon)\int_{0}^{1} [\ln P_t(i)-\ln P_t]\, di
++
+\frac{(1-\varepsilon)}{2}(1-\varepsilon)
+\int_{0}^{1} [\ln P_t(i)-\ln P_t]^{2}\, di.
+\]
+
+Dividiendo entre $(1-\varepsilon)$:
+
+\[
+0
+=
+\int_{0}^{1} [\ln P_t(i)-\ln P_t]\, di
++
+\frac{1-\varepsilon}{2}
+\int_{0}^{1} [\ln P_t(i)-\ln P_t]^{2}\, di.
+\]
+
+Luego,
+
+\[
+\int_{0}^{1} \ln P_t(i)\, di - \ln P_t
++
+\frac{1-\varepsilon}{2}
+\int_{0}^{1} [\ln P_t(i)-\ln P_t]^{2}\, di
+= 0.
+\]
+
+Por tanto,
+
+\[
+\ln P_t
+=
+E_t\{\ln P_t(i)\}
++
+\frac{1-\varepsilon}{2}
+\int_{0}^{1} [\ln P_t(i)-\ln P_t]^{2}\, di,
+\]
+
+donde
+
+\[
+E_t\{\ln P_t(i)\}
+=
+\int_{0}^{1} \ln P_t(i)\, di
+\]
+
+es la media transversal (cross-sectional) de los precios en logaritmos.
+
+Observemos que
+\[
+\int_{0}^{1} [\ln P_t(i) - \ln P_t]\, di
+=
+-\frac{1-\varepsilon}{2}
+\int_{0}^{1} [\ln P_t(i) - \ln P_t]^2\, di.
+\]
+
+Retomemos ahora la definición de $d_t$ en la ecuación (19) y efectuemos 
+una expansión de Taylor de segundo orden del término que aparece dentro 
+de la integral, con el fin de aproximar su contribución alrededor del 
+estado estacionario: 
+
+\[
+\int_{0}^{1}
+\left[
+\frac{P_t(i)}{P_t}
+\right]^{\frac{-\varepsilon}{1-\alpha}}
+di
+=
+\int_{0}^{1}
+\exp\!\left[
+\frac{-\varepsilon}{1-\alpha}(\ln P_t(i) - \ln P_t)
+\right] di.
+\]
+
+Aplicando Taylor:
+
+\[
+\begin{aligned}
+\int_{0}^{1}
+\left[
+\frac{P_t(i)}{P_t}
+\right]^{\frac{-\varepsilon}{1-\alpha}}
+di
+&=
+1
++
+\frac{-\varepsilon}{1-\alpha}
+\left(
+\int_{0}^{1} [\ln P_t(i) - \ln P_t]\, di
+\right)
++
+\frac{1}{2}
+\left(
+\frac{\varepsilon}{1-\alpha}
+\right)^2
+\int_{0}^{1}
+[\ln P_t(i) - \ln P_t]^2 di.
+\end{aligned}
+\]
+
+Sustituimos la identidad:
+
+\[
+\int_{0}^{1}[\ln P_t(i)-\ln P_t]\,di
+=
+-\frac{1-\varepsilon}{2}
+\int_{0}^{1}
+[\ln P_t(i)-\ln P_t]^2\,di.
+\]
+
+Entonces:
+
+\[
+\begin{aligned}
+\int_{0}^{1}
+\left[
+\frac{P_t(i)}{P_t}
+\right]^{\frac{-\varepsilon}{1-\alpha}}
+di
+&=
+1
++
+\frac{-\varepsilon}{1-\alpha}
+\left(
+-\frac{1-\varepsilon}{2}
+\int_{0}^{1}
+[\ln P_t(i)-\ln P_t]^2\,di
+\right)
++
+\frac{1}{2}
+\left(
+\frac{\varepsilon}{1-\alpha}
+\right)^2
+\int_{0}^{1}
+[\ln P_t(i)-\ln P_t]^2\,di
+\\[0.4em]
+&=
+1
++
+\frac{\varepsilon (1-\varepsilon)}{2(1-\alpha)}
+\int_{0}^{1}
+[\ln P_t(i)-\ln P_t]^2\,di
++
+\frac{1}{2}
+\left(
+\frac{\varepsilon}{1-\alpha}
+\right)^2
+\int_{0}^{1}
+[\ln P_t(i)-\ln P_t]^2\,di.
+\end{aligned}
+\]
+
+Posteriormente:
+
+\[
+=
+1
++
+\frac{\varepsilon}{2(1-\alpha)}
+\left[
+(1-\varepsilon)
++
+\frac{\varepsilon}{1-\alpha}
+\right]
+\int_{0}^{1}
+[\ln P_t(i)-\ln P_t]^2\,di.
+\]
+
+\[
+=
+1
++
+\frac{\varepsilon}{2(1-\alpha)}
+\frac{(1-\alpha)(1-\varepsilon)+\varepsilon}{1-\alpha}
+\int_{0}^{1}
+[\ln P_t(i)-\ln P_t]^2\,di.
+\]
+
+\[
+=
+1
++
+\frac{\varepsilon}{2(1-\alpha)}
+\frac{1-\alpha+\alpha \varepsilon}{1-\alpha}
+\int_{0}^{1}
+[\ln P_t(i)-\ln P_t]^2\,di.
+\]
+
+Usando
+\[
+\ln P_t \approx E_t\{\ln P_t(i)\},
+\]
+tenemos:
+
+\[
+\int_{0}^{1}
+[\ln P_t(i)-\ln P_t]^2\,di
+\approx
+\int_{0}^{1}
+[\ln P_t(i) - E_t\{\ln P_t(i)\}]^2\,di
+=
+\mathrm{var}_t\{\ln P_t(i)\}.
+\]
+
+Así, finalmente obtenemos:
+
+\[
+\int_{0}^{1}
+\left[
+\frac{P_t(i)}{P_t}
+\right]^{\frac{-\varepsilon}{1-\alpha}}
+di
+\simeq
+1
++
+\frac{\varepsilon}{2(1-\alpha)}
+\frac{1-\alpha+\alpha\varepsilon}{1-\alpha}
+\mathrm{var}_t\{\ln P_t(i)\}.
+\]
+
+\[
+> 1.
+\]
+
+Por último:
+
+\[
+d_t
+=
+(1-\alpha)
+\ln
+\left[
+\int_{0}^{1}
+\left(
+\frac{P_t(i)}{P_t}
+\right)^{\frac{-\varepsilon}{1-\alpha}}
+di
+\right]
+=
+(1-\alpha)
+\ln
+\left[
+1
++
+\frac{\varepsilon}{2(1-\alpha)}
+\frac{1-\alpha+\alpha\varepsilon}{1-\alpha}
+\mathrm{var}_t\{\ln P_t(i)\}
+\right].
+\]
+
+Como $\ln(1+n) \approx n$:
+
+\[
+d_t
+=
+(1-\alpha)
+\left[
+\frac{\varepsilon}{2(1-\alpha)}
+\frac{1-\alpha+\alpha\varepsilon}{1-\alpha}
+\mathrm{var}_t\{\ln P_t(i)\}
+\right].
+\]
+
+\[
+d_t
+\approx
+\frac{\varepsilon}{2}
+\frac{1-\alpha+\alpha\varepsilon}{1-\alpha}
+\mathrm{var}_t\{\ln P_t(i)\}.
+\]
+
+Y puesto que la varianza es de segundo orden, se concluye:
+
+\[
+d_t \approx 0.
+\]
+
+A partir de la derivación anterior, obtuvimos la siguiente expresión general para la
+dispersión de precios:
+
+\[
+d_t = (1-\alpha) \ln \left[
+1 + \frac{1}{2}
+\left(\frac{\epsilon}{1-\alpha}\right)
+\left(\frac{1-\alpha+\alpha\epsilon}{1-\alpha}\right)
+\operatorname{var}_i\{\ln P_t(i)\}
+\right].
+\]
+
+Usando que, para valores pequeños, se cumple que $\ln(1+n)\simeq n$, la expresión se
+aproxima por:
+
+\[
+d_t \simeq 
+\frac{1}{2}
+\left(\frac{\epsilon}{1-\alpha}\right)
+\left(\frac{1-\alpha+\alpha\epsilon}{1-\alpha}\right)
+\operatorname{var}_i\{\ln P_t(i)\}.
+\]
+
+Obsérvese que esta expresión es proporcional a la varianza transversal de precios.
+En el escenario donde el estado estacionario es de inflación cero, la dispersión de precios
+es un término de segundo orden, pues:
+
+\[
+\operatorname{var}_i\{\ln P_t(i)\} = O(\pi_t^2).
+\]
+
+Por tanto, bajo log-linealización, $d_t$ es un término de orden superior y se descarta:
+
+\[
+d_t \approx 0.
+\]
+
+Este resultado  nos permite escribir el equilibrio laboral como:
+
+\[
+(1-\alpha)n_t = y_t - a_t
+\]
+
+lo cual surge directamente de nuestra ecuación original:
+
+\[
+(1-\alpha)n_t = y_t - a_t + d_t,
+\]
+
+al imponerse que $d_t=0$ en el entorno del estado estacionario con inflación cero.\\
+\medskip
+\medskip
+
+A partir de la ecuación anterior, trabajaremos con la aproximación
+\[
+n_t = \frac{1}{1-\alpha}(y_t - a_t),
+\tag{14}
+\]
+
+que proviene de la combinación de la función de producción Cobb\textendash Douglas
+\[
+Y_t(i) = A_t N_t(i)^{1-\alpha}
+\]
+y de la condición de equilibrio en el mercado de bienes.
+
+Para obtener el costo marginal (en logaritmos) de una firma que fijó su precio
+por última vez en el periodo $t$ y produce en el periodo $t+k$, partimos del
+producto marginal del trabajo de dicha firma. A partir de la función de
+producción, el producto marginal del trabajo es
+\[
+MP_{N,t+k|t} \equiv \frac{\partial Y_{t+k|t}}{\partial N_{t+k|t}}
+= (1-\alpha) A_{t+k} N_{t+k|t}^{-\alpha}.
+\]
+
+Tomando logaritmos, definimos el (log) producto marginal del trabajo como
+\[
+mpn_{t+k|t} \equiv \log MP_{N,t+k|t}
+= \log(1-\alpha) + a_{t+k} - \alpha n_{t+k|t},
+\]
+donde $a_{t+k} \equiv \log A_{t+k}$ y
+$n_{t+k|t} \equiv \log N_{t+k|t}$.
+
+El (log) costo marginal nominal de la firma se define como la diferencia entre
+el (log) salario nominal y el (log) producto marginal del trabajo:
+\[
+\psi_{t+k|t} \equiv w_{t+k} - mpn_{t+k|t}.
+\]
+
+Sustituyendo la expresión anterior para $mpn_{t+k|t}$, obtenemos
+\begin{align*}
+\psi_{t+k|t}
+&= w_{t+k} - \bigl[\log(1-\alpha) + a_{t+k} - \alpha n_{t+k|t}\bigr] \\
+&= w_{t+k} - \bigl(a_{t+k} - \alpha n_{t+k|t} + \log(1-\alpha)\bigr),
+\end{align*}
+
+
+Ahora definimos el (log) costo marginal \emph{promedio} de la economía en $t+k$ como
+\[
+\psi_{t+k}
+= w_{t+k} - \bigl(a_{t+k} - \alpha n_{t+k} + \log(1-\alpha)\bigr),
+\]
+donde $n_{t+k}$ es el empleo agregado.
+
+Restando ambas expresiones se obtiene la relación entre el costo marginal
+de la firma y el costo marginal promedio:
+\begin{align*}
+\psi_{t+k|t} - \psi_{t+k}
+&= \Bigl[w_{t+k} - \bigl(a_{t+k} - \alpha n_{t+k|t} + \log(1-\alpha)\bigr)\Bigr]
+   - \Bigl[w_{t+k} - \bigl(a_{t+k} - \alpha n_{t+k} + \log(1-\alpha)\bigr)\Bigr] \\
+&= -a_{t+k} + \alpha n_{t+k|t} - \log(1-\alpha)
+   + a_{t+k} - \alpha n_{t+k} + \log(1-\alpha) \\
+&= \alpha\,(n_{t+k|t} - n_{t+k}).
+\end{align*}
+Por tanto,
+\[
+\psi_{t+k|t} = \psi_{t+k} + \alpha\,(n_{t+k|t} - n_{t+k}).
+\]
+
+Usamos ahora la condición de empleo agregada, que en log-lineal es
+\[
+n_t = \frac{1}{1-\alpha}\,(y_t - a_t),
+\]
+tanto para el empleo de la firma como para el empleo agregado:
+\[
+n_{t+k|t} = \frac{1}{1-\alpha}\,(y_{t+k|t} - a_{t+k}), \qquad
+n_{t+k}   = \frac{1}{1-\alpha}\,(y_{t+k}   - a_{t+k}).
+\]
+
+Restando ambas expresiones:
+\begin{align*}
+n_{t+k|t} - n_{t+k}
+&= \frac{1}{1-\alpha}
+   \bigl[(y_{t+k|t} - a_{t+k}) - (y_{t+k} - a_{t+k})\bigr] \\
+&= \frac{1}{1-\alpha}\,(y_{t+k|t} - y_{t+k}).
+\end{align*}
+
+Sustituyendo en la expresión de $\psi_{t+k|t}$:
+\[
+\psi_{t+k|t}
+= \psi_{t+k} + \alpha\,(n_{t+k|t} - n_{t+k})
+= \psi_{t+k} + \frac{\alpha}{1-\alpha}\,(y_{t+k|t} - y_{t+k}).
+\]
+
+Para relacionar las producciones, usamos la condición de equilibrio en el
+mercado de bienes y la demanda isoelástica por el bien $i$:
+\[
+Y_{t+k|t}(i)
+= \left(\frac{P_t^*}{P_{t+k}}\right)^{-\varepsilon} Y_{t+k}.
+\]
+Tomando logaritmos,
+\[
+y_{t+k|t} - y_{t+k}
+= -\varepsilon\,(p_t^* - p_{t+k}).
+\]
+
+Sustituyendo esto en la expresión anterior:
+\begin{align*}
+\psi_{t+k|t}
+&= \psi_{t+k} + \frac{\alpha}{1-\alpha}\,(y_{t+k|t} - y_{t+k}) \\
+&= \psi_{t+k} + \frac{\alpha}{1-\alpha}\bigl[-\varepsilon\,(p_t^* - p_{t+k})\bigr] \\
+&= \psi_{t+k} - \frac{\alpha\varepsilon}{1-\alpha}\,(p_t^* - p_{t+k}),
+\tag{15}
+\end{align*}
+
+Ahora, partimos de la expresión estándar de fijación óptima de precios bajo Calvo (ecuación $(11)$),
+escrita en logaritmos como
+\begin{equation}
+\tag{A}
+p_t^* \;=\; (1-\beta\theta)\sum_{k=0}^{\infty}(\beta\theta)^k
+E_t\{\psi_{t+k|t}\},
+\end{equation}
+donde $\psi_{t+k|t}$ es el (log) costo marginal de la firma que fijó precio por última vez en $t$.
+
+\vspace{0.3cm}
+
+La relación entre el costo marginal específico y el costo marginal agregado es:
+\begin{equation}
+\tag{B}
+\psi_{t+k|t} \;=\; 
+\psi_{t+k} \;-\; 
+\frac{\alpha\varepsilon}{1-\alpha}\left(p_t^* - p_{t+k}\right).
+\end{equation}
+
+Para simplificar notación definimos:
+\[
+\lambda \equiv \frac{\alpha\varepsilon}{1-\alpha}.
+\]
+
+\vspace{0.3cm}
+
+Insertamos (B) en (A):
+
+\begin{align}
+p_t^*
+&= (1-\beta\theta)
+\sum_{k=0}^{\infty}(\beta\theta)^k 
+E_t\{\psi_{t+k} - \lambda(p_t^* - p_{t+k})\} 
+\tag{C}
+\\[0.2cm]
+&= (1-\beta\theta)\sum_{k=0}^{\infty}(\beta\theta)^kE_t\{\psi_{t+k}\}
+\;-\; (1-\beta\theta)\lambda\sum_{k=0}^{\infty}(\beta\theta)^kE_t\{p_t^* - p_{t+k}\}.
+\nonumber
+\end{align}
+
+El segundo término se separa así:
+\[
+\sum_{k=0}^{\infty}(\beta\theta)^k E_t\{p_t^* - p_{t+k}\}
+= p_t^*\sum_{k=0}^{\infty}(\beta\theta)^k 
+\;-\; \sum_{k=0}^{\infty}(\beta\theta)^k E_t\{p_{t+k}\}.
+\]
+
+Usando la serie geométrica:
+\[
+\sum_{k=0}^{\infty}(\beta\theta)^k = \frac{1}{1-\beta\theta},
+\]
+obtenemos:
+\begin{equation}
+\tag{D}
+\sum_{k=0}^{\infty}(\beta\theta)^k E_t\{p_t^* - p_{t+k}\}
+= \frac{p_t^*}{1-\beta\theta}
+- \sum_{k=0}^{\infty}(\beta\theta)^k E_t\{p_{t+k}\}.
+\end{equation}
+
+Sustituyendo (D) en (C):
+
+\begin{align}
+p_t^*
+&= (1-\beta\theta)\sum_{k=0}^{\infty}(\beta\theta)^kE_t\{\psi_{t+k}\}
+\;-\; \lambda p_t^*
++ (1-\beta\theta)\lambda\sum_{k=0}^{\infty}(\beta\theta)^kE_t\{p_{t+k}\}.
+\tag{E}
+\end{align}
+
+Reordenamos para aislar $p_t^*$:
+
+\begin{equation}
+\tag{F}
+(1+\lambda)p_t^*
+= (1-\beta\theta)\sum_{k=0}^{\infty}(\beta\theta)^kE_t\{\psi_{t+k}\}
++ (1-\beta\theta)\lambda\sum_{k=0}^{\infty}(\beta\theta)^kE_t\{p_{t+k}\}.
+\end{equation}
+
+Divide ambos lados entre $(1+\lambda)$ y define:
+
+\[
+\Theta \equiv \frac{1}{1+\lambda} = \frac{1-\alpha}{1-\alpha+\alpha\varepsilon} \in (0,1].
+\]
+
+Entonces:
+\begin{equation}
+\tag{G}
+p_t^* 
+= (1-\beta\theta)\sum_{k=0}^{\infty}(\beta\theta)^k
+E_t\{p_{t+k} - \Theta\hat{\mu}_{t+k}\},
+\end{equation}
+donde $\hat{\mu}_t = \mu_t - \mu$ es la desviación del markup respecto a su nivel deseado.
+
+Separamos el término con $k=0$ en (G):
+
+\begin{align}
+p_t^*
+&= (1-\beta\theta)\Big[
+p_t - \Theta\hat{\mu}_t
++ \sum_{k=1}^{\infty}(\beta\theta)^k
+E_t\{p_{t+k} - \Theta\hat{\mu}_{t+k}\}
+\Big].
+\tag{H}
+\end{align}
+
+Factorizamos $\beta\theta$ en el sumatorio desde $k=1$:
+
+\[
+\sum_{k=1}^{\infty}(\beta\theta)^kE_t\{p_{t+k}-\Theta\hat{\mu}_{t+k}\}
+= \beta\theta
+\sum_{j=0}^{\infty}(\beta\theta)^j
+E_t\{p_{t+1+j}-\Theta\hat{\mu}_{t+1+j}\}.
+\]
+
+Por expectativas iteradas:
+\[
+E_t\{p_{t+1+j}-\Theta\hat{\mu}_{t+1+j}\}
+= E_t\big[ E_{t+1}\{p_{t+1+j}-\Theta\hat{\mu}_{t+1+j}\} \big].
+\]
+
+Observa que la definición en $(G)$ implica:
+\[
+p_{t+1}^*
+= (1-\beta\theta)
+\sum_{j=0}^{\infty}(\beta\theta)^j
+E_{t+1}\{p_{t+1+j} - \Theta\hat{\mu}_{t+1+j}\}.
+\]
+
+Por tanto:
+\[
+\sum_{j=0}^{\infty}(\beta\theta)^j
+E_{t+1}\{p_{t+1+j} - \Theta\hat{\mu}_{t+1+j}\}
+= \frac{p_{t+1}^*}{1-\beta\theta}.
+\]
+
+Sustituyendo en (H):
+
+\begin{align}
+p_t^*
+&= (1-\beta\theta)(p_t - \Theta\hat{\mu}_t)
++ \beta\theta\;E_t\left\{\frac{p_{t+1}^*}{1-\beta\theta}\right\}
+\\[0.2cm]
+&= (1-\beta\theta)(p_t - \Theta\hat{\mu}_t)
++ \beta\theta E_t\{p_{t+1}^*\}.
+\end{align}
+
+Y reordenando términos, llegamos a
+\begin{equation}
+\tag{16}
+p_t^* \;=\; \beta\theta E_t\{p_{t+1}^*\}
++ (1-\beta\theta)(p_t - \Theta\hat{\mu}_t).
+\end{equation}
+
+Ahora, debemos retomar dos ecuaciones $(8)$ y $(16)$ que definiremos como $(A)$ y $(B)$ para facilitar la interacción:
+
+\begin{equation}
+\tag{A}
+p_t^* = \beta\theta\,E_t(p_{t+1}^*)
+\;+\; (1-\beta\theta)\,(p_t - \Theta\hat{\mu}_t)
+\end{equation}
+
+y de la relación entre inflación y precios recién fijados:
+
+\begin{equation}
+\tag{B}
+\pi_t = (1-\theta)(p_t^* - p_t).
+\end{equation}
+
+Nuestro objetivo es combinar (A) y (B) para obtener la ecuación:
+
+\[
+\tag{17}
+\pi_t = \beta\,E_t(\pi_{t+1}) - \lambda \hat{\mu}_t,
+\]
+que es la versión del modelo con markups.
+
+Restamos $p_t$ en ambos lados de (A):
+
+\[
+p_t^* - p_t
+= \beta\theta E_t(p_{t+1}^*)
++ (1-\beta\theta)(p_t - \Theta\hat{\mu}_t)
+- p_t.
+\]
+
+Distribuimos:
+
+\[
+p_t^* - p_t
+= \beta\theta E_t(p_{t+1}^*)
++ (1-\beta\theta)p_t
+- (1-\beta\theta)\Theta\hat{\mu}_t
+- p_t.
+\]
+
+Agrupamos términos en $p_t$:
+
+\[
+p_t^* - p_t
+= \beta\theta E_t(p_{t+1}^*)
++ \big[(1-\beta\theta)p_t - p_t\big]
+- (1-\beta\theta)\Theta\hat{\mu}_t.
+\]
+
+Observamos:
+
+\[
+(1-\beta\theta)p_t - p_t = -\beta\theta p_t.
+\]
+
+Sustituyendo:
+
+\[
+p_t^* - p_t
+= \beta\theta \big(E_t(p_{t+1}^*) - p_t\big)
+- (1-\beta\theta)\Theta\hat{\mu}_t.
+\tag{C}
+\]
+Recordemos la ecuación futura análoga a (B):
+
+\[
+\pi_{t+1} = (1-\theta)(p_{t+1}^* - p_{t+1}).
+\]
+
+Tomamos expectativas en $t$:
+
+\[
+E_t(\pi_{t+1}) = (1-\theta)\,E_t(p_{t+1}^* - p_{t+1}).
+\]
+
+De aquí despejamos:
+
+\[
+E_t(p_{t+1}^* - p_{t+1})
+= \frac{1}{1-\theta}E_t(\pi_{t+1}).
+\tag{D}
+\]
+
+Ahora escribimos:
+
+\[
+E_t(p_{t+1}^*) - p_t
+= E_t(p_{t+1}^* - p_{t+1}) + E_t(p_{t+1} - p_t).
+\]
+
+Usando que la inflación esperada es:
+
+\[
+E_t(p_{t+1} - p_t) = E_t(\pi_{t+1}),
+\]
+
+obtenemos:
+
+\[
+E_t(p_{t+1}^*) - p_t
+= \frac{1}{1-\theta}E_t(\pi_{t+1}) + E_t(\pi_{t+1})
+= \frac{1}{1-\theta}E_t(\pi_{t+1}) + \frac{1-\theta}{1-\theta}E_t(\pi_{t+1}).
+\]
+
+Sumando:
+
+\[
+E_t(p_{t+1}^*) - p_t
+= \frac{1}{1-\theta}E_t(\pi_{t+1}).
+\tag{E}
+\]
+
+Reemplazamos:
+\[
+p_t^* - p_t
+= \beta\theta\left[ \frac{1}{1-\theta}E_t(\pi_{t+1}) \right]
+- (1-\beta\theta)\Theta\hat{\mu}_t.
+\]
+
+Simplificamos el coeficiente:
+
+\[
+\frac{\beta\theta}{1-\theta}.
+\tag{F}
+\]
+
+Entonces:
+
+\[
+p_t^* - p_t
+= \frac{\beta\theta}{1-\theta}E_t(\pi_{t+1})
+- (1-\beta\theta)\Theta\hat{\mu}_t.
+\tag{G}
+\]
+Recordemos:
+
+\[
+\pi_t = (1-\theta)(p_t^* - p_t).
+\]
+
+Sustituimos (G):
+
+\[
+\pi_t
+= (1-\theta)\left[
+\frac{\beta\theta}{1-\theta}E_t(\pi_{t+1})
+- (1-\beta\theta)\Theta\hat{\mu}_t
+\right].
+\]
+
+Multiplicamos:
+
+\[
+\pi_t
+= \beta\theta E_t(\pi_{t+1})
+- (1-\theta)(1-\beta\theta)\Theta\hat{\mu}_t.
+\tag{H}
+\]
+
+Gali define:
+
+\[
+\lambda \equiv \frac{(1-\theta)(1-\beta\theta)}{\theta}\,\Theta,
+\qquad
+\Theta \equiv \frac{1-\alpha}{1-\alpha+\alpha\varepsilon}.
+\]
+
+
+y con esto la ecuación (H) se convierte en:
+
+\[
+\pi_t = \beta E_t(\pi_{t+1}) - \lambda\hat{\mu}_t,
+\tag{17}
+\]
+Ahora, necesitamos partir de la definición del \emph{markup} promedio
+\[
+\mu_t \equiv p_t - \psi_t,
+\]
+donde \(\psi_t\) es el (log) costo marginal promedio de la economía.
+
+Del análisis anterior sabemos que el costo marginal en logaritmos viene dado por
+\[
+\psi_t = w_t - \bigl(a_t - \alpha n_t + \ln(1-\alpha)\bigr).
+\]
+
+Sustituyendo esta expresión en la definición de \(\mu_t\) obtenemos, paso a paso:
+\begin{align*}
+\mu_t
+&= p_t - \psi_t \\[0.2cm]
+&= p_t - \Bigl[w_t - \bigl(a_t - \alpha n_t + \ln(1-\alpha)\bigr)\Bigr] \\[0.2cm]
+&= p_t - w_t + a_t - \alpha n_t + \ln(1-\alpha) \\[0.2cm]
+&= -(w_t - p_t) + a_t - \alpha n_t + \ln(1-\alpha).
+\end{align*}
+
+Ahora usamos la condición de optimalidad del hogar (la FOC de oferta de trabajo en logaritmos), que en Galí se escribe como
+\[
+w_t - p_t = \sigma y_t + \varphi n_t,
+\]
+donde hemos utilizado que en equilibrio \(c_t = y_t\).
+
+Sustituyendo esta relación en la expresión de \(\mu_t\):
+\begin{align*}
+\mu_t
+&= -(\sigma y_t + \varphi n_t) + a_t - \alpha n_t + \ln(1-\alpha) \\[0.2cm]
+&= -\sigma y_t - (\varphi + \alpha)\,n_t + a_t + \ln(1-\alpha).
+\end{align*}
+
+El siguiente paso es sustituir el vínculo entre empleo y producción, que viene de la condición de equilibrio en el mercado de trabajo (ecuación (14)):
+\[
+n_t = \frac{1}{1-\alpha}\,(y_t - a_t).
+\]
+
+Al reemplazar \(n_t\) en la expresión de \(\mu_t\) obtenemos
+\begin{align*}
+\mu_t
+&= -\sigma y_t - (\varphi + \alpha)\,\frac{y_t - a_t}{1-\alpha}
+      + a_t + \ln(1-\alpha) \\[0.2cm]
+&= -\sigma y_t - \frac{\varphi + \alpha}{1-\alpha}y_t
+   + \frac{\varphi + \alpha}{1-\alpha}a_t
+   + a_t + \ln(1-\alpha).
+\end{align*}
+
+Agrupamos por \(y_t\) y por \(a_t\). Para el término en \(y_t\):
+\[
+-\sigma y_t - \frac{\varphi + \alpha}{1-\alpha}y_t
+= -\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right)y_t.
+\]
+
+Para el término en \(a_t\):
+\begin{align*}
+\frac{\varphi + \alpha}{1-\alpha}a_t + a_t
+&= \left(\frac{\varphi + \alpha}{1-\alpha} + 1\right)a_t  \\[0.1cm]
+&= \left(\frac{\varphi + \alpha}{1-\alpha} + \frac{1-\alpha}{1-\alpha}\right)a_t \\[0.1cm]
+&= \frac{1+\varphi}{1-\alpha}a_t.
+\end{align*}
+
+Por lo tanto, la expresión final para el \emph{markup} promedio es
+\[
+\mu_t
+= -\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right)y_t
+  + \frac{1+\varphi}{1-\alpha}a_t
+  + \ln(1-\alpha),
+\]
+
+Ahora, recordemos la ecuación $(18)$
+\begin{equation}
+\mu_t 
+= -\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right) y_t
+  + \frac{1+\varphi}{1-\alpha} a_t
+  + \ln(1-\alpha),
+\label{eq:mu18}
+\end{equation}
+donde $y_t$ es el (log) producto, $a_t$ la (log) tecnología agregada y
+$\sigma,\varphi,\alpha$ son parámetros estructurales del modelo.
+
+Bajo precios completamente flexibles ($\theta = 0$) las empresas pueden ajustar su precio en cada periodo, por lo que el \emph{markup} promedio observado coincide con el \emph{markup} deseado $\mu$, que es constante:
+\[
+\mu_t = \mu \quad \text{cuando } \theta=0.
+\]
+
+Definimos el \emph{nivel natural de producto}, $y_t^{n}$, como el nivel de producto en el equilibrio de precios flexibles. Evaluando \eqref{eq:mu18} en ese equilibrio tenemos:
+\[
+y_t \;=\; y_t^{n}, \qquad \mu_t \;=\; \mu.
+\]
+
+Por tanto, sustituyendo en \eqref{eq:mu18}:
+\begin{align}
+\mu
+&= -\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right) y_t^{n}
+   + \frac{1+\varphi}{1-\alpha} a_t
+   + \ln(1-\alpha).
+\label{eq:mu19_paso1}, \tag{19}
+\end{align}
+
+
+
+Teóricamente, esta igualdad dice: *dado* un \emph{markup} deseado $\mu$, el nivel natural de producción $y_t^{n}$ debe ajustarse en función de la tecnología $a_t$ para que el \emph{markup} que resulta del equilibrio competitivo (salarios, empleo, etc.) sea exactamente $\mu$.
+
+
+Ahora despejamos $y_t^{n}$ a partir de \eqref{eq:mu19_paso1}. Primero agrupamos los términos con $y_t^{n}$ en el lado derecho y el resto en el lado izquierdo:
+\begin{align*}
+\mu - \ln(1-\alpha)
+&= -\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right) y_t^{n}
+   + \frac{1+\varphi}{1-\alpha} a_t, \\[0.2cm]
+-\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right) y_t^{n}
+&= \mu - \ln(1-\alpha) - \frac{1+\varphi}{1-\alpha} a_t.
+\end{align*}
+
+Multiplicamos ahora por $-1$ ambos lados:
+\begin{align*}
+\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right) y_t^{n}
+&= -\,\mu + \ln(1-\alpha) + \frac{1+\varphi}{1-\alpha} a_t.
+\end{align*}
+
+Definimos para abreviar:
+\[
+C \;\equiv\; \sigma + \frac{\varphi + \alpha}{1-\alpha}
+= \frac{\sigma(1-\alpha) + \varphi + \alpha}{1-\alpha}.
+\]
+
+Entonces
+\[
+C\,y_t^{n}
+= -\,\mu + \ln(1-\alpha) + \frac{1+\varphi}{1-\alpha} a_t,
+\]
+y por tanto
+\begin{equation}
+y_t^{n}
+= \frac{1+\varphi}{1-\alpha} \frac{1}{C}\, a_t
+  + \frac{-\mu + \ln(1-\alpha)}{C}.
+\label{eq:yn_paso2}
+\end{equation}
+
+Sustituimos ahora $C = \dfrac{\sigma(1-\alpha)+\varphi+\alpha}{1-\alpha}$:
+\[
+\frac{1}{C}
+= \frac{1-\alpha}{\sigma(1-\alpha)+\varphi+\alpha}.
+\]
+
+De modo que el coeficiente de $a_t$ queda
+\begin{align*}
+\frac{1+\varphi}{1-\alpha}\,\frac{1}{C}
+&= \frac{1+\varphi}{1-\alpha}\,
+   \frac{1-\alpha}{\sigma(1-\alpha)+\varphi+\alpha} \\[0.1cm]
+&= \frac{1+\varphi}{\sigma(1-\alpha)+\varphi+\alpha}.
+\end{align*}
+
+Y el término constante:
+\begin{align*}
+\frac{-\mu + \ln(1-\alpha)}{C}
+&= (-\mu + \ln(1-\alpha))\,
+   \frac{1-\alpha}{\sigma(1-\alpha)+\varphi+\alpha} \\[0.1cm]
+&= -\,\frac{(1-\alpha)\bigl(\mu - \ln(1-\alpha)\bigr)}
+           {\sigma(1-\alpha)+\varphi+\alpha}.
+\end{align*}
+
+Siguiendo la notación de Galí, definimos
+\begin{align}
+\psi_{ya} &\equiv 
+\frac{1+\varphi}{\sigma(1-\alpha)+\varphi+\alpha}, \\[0.1cm]
+\psi_{y} &\equiv 
+\frac{1-\alpha}{\sigma(1-\alpha)+\varphi+\alpha}
+\bigl(\mu - \ln(1-\alpha)\bigr),
+\end{align}
+donde $\psi_{ya} > 0$ y $\psi_y>0$ bajo los valores usuales de los parámetros
+(en particular, $\mu > \ln(1-\alpha)$).
+
+Con estas definiciones, podemos reescribir \eqref{eq:yn_paso2} como
+\begin{equation}
+y_t^{n} = \psi_{ya}\,a_t + \psi_y,
+\tag{20}
+\end{equation}
+
+La expresión
+\[
+y_t^{n} = \psi_{ya}\,a_t + \psi_y
+\]
+muestra que el \emph{nivel natural de producto} es una función lineal de la tecnología $a_t$:
+
+\begin{itemize}
+  \item El coeficiente $\psi_{ya}>0$ indica que un aumento de la productividad $a_t$ eleva el nivel natural de producción: la economía puede producir más, a costos marginales más bajos, manteniendo el \emph{markup} deseado $\mu$.
+  \item El término constante $\psi_y$ depende del \emph{markup} deseado $\mu$ y de la estructura tecnológica (a través de $\alpha$). Un \emph{markup} más alto (mayor poder de mercado) reduce el nivel natural de producto, porque las empresas restringen la producción para mantener precios por encima del costo marginal.
+\end{itemize}
+
+
+Ahora, para el siguiente paso, se dene recordar los dos elementos clave que ya hemos obtenido:
+
+\begin{itemize}
+  \item El \emph{markup} promedio en la economía (ecuación $(19)$):
+ \[
+    \mu_t 
+    = -\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right) y_t
+      + \frac{1+\varphi}{1-\alpha} a_t
+      + \ln(1-\alpha)
+\]
+  
+
+  \item El nivel natural de producto bajo precios flexibles (ecuación (20)):
+  \[
+    y_t^{n} = \psi_{ya}\,a_t + \psi_y,
+  \]
+  donde, por construcción, $y_t^{n}$ hace que el \emph{markup} observado
+  coincida con el \emph{markup} deseado y constante $\mu$.
+\end{itemize}
+
+Galí define el \emph{markup gap} como la desviación del \emph{markup} promedio respecto a su nivel deseado:
+\[
+\widehat{\mu}_t \;\equiv\; \mu_t - \mu.
+\]
+
+Usamos ahora las expresiones de $\mu_t$ y $\mu$ dadas por (18) y (19) y procedemos a restar (19) a (18):
+
+\begin{align*}
+\widehat{\mu}_t
+&= \mu_t - \mu \\[0.2cm]
+&= \Biggl[
+   -\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right) y_t
+   + \frac{1+\varphi}{1-\alpha} a_t
+   + \ln(1-\alpha)
+   \Biggr] \\[-0.1cm]
+&\quad
+   -\Biggl[
+   -\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right) y_t^{n}
+   + \frac{1+\varphi}{1-\alpha} a_t
+   + \ln(1-\alpha)
+   \Biggr].
+\end{align*}
+
+Distribuimos el signo menos sobre el segundo corchete y simplificamos término a término:
+
+\begin{align*}
+\widehat{\mu}_t
+&=
+-\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right) y_t
++ \frac{1+\varphi}{1-\alpha} a_t
++ \ln(1-\alpha) \\[0.1cm]
+&\quad
++ \left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right) y_t^{n}
+- \frac{1+\varphi}{1-\alpha} a_t
+- \ln(1-\alpha).
+\end{align*}
+
+Observamos que los términos con $a_t$ y $\ln(1-\alpha)$ se cancelan:
+\[
+\frac{1+\varphi}{1-\alpha} a_t - \frac{1+\varphi}{1-\alpha} a_t = 0, 
+\qquad
+\ln(1-\alpha) - \ln(1-\alpha) = 0.
+\]
+
+Por tanto, queda únicamente:
+
+\begin{align*}
+\widehat{\mu}_t
+&=
+-\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right) y_t
++\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right) y_t^{n} \\[0.2cm]
+&=
+-\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right)
+\bigl( y_t - y_t^{n} \bigr).
+\end{align*}
+
+Esto nos lleva a:
+
+\begin{equation}
+\widehat{\mu}_t
+= -\left(\sigma + \frac{\varphi + \alpha}{1-\alpha}\right)
+   (y_t - y_t^{n}).
+\tag{21}
+\end{equation}
+
+
+Que nos establece una relación directa entre:
+
+\begin{itemize}
+  \item el \emph{markup gap} $\widehat{\mu}_t$ (desviación del \emph{markup} promedio respecto a su nivel deseado), y
+  \item la {brecha de producto} $y_t - y_t^{n}$ (desviación del producto efectivo respecto a su nivel natural de precios flexibles).
+\end{itemize}
+
+En particular:
+
+\begin{itemize}
+  \item Si $y_t > y_t^{n}$ (la economía produce por encima de su nivel natural),
+        entonces $y_t - y_t^{n} > 0$ y, dado el signo negativo,
+        $\widehat{\mu}_t < 0$: el \emph{markup} efectivo es \emph{menor} que el deseado.
+        Esto refleja que las empresas, al producir más, operan con costos marginales
+        relativamente altos y, por tanto, el precio relativo a ese costo es más bajo.
+  \item Si $y_t < y_t^{n}$, ocurre lo contrario: $\widehat{\mu}_t > 0$,
+        el \emph{markup} observado es mayor que el deseado, pues la economía produce por debajo
+        de su nivel natural y el costo marginal es relativamente bajo.
+\end{itemize}
+
+Ahora bien, con esta ecuación es posible llegar a la Curva de Phillips Neo Keynesiana, para esto, retomemos:
+
+\begin{itemize}
+  \item Ecuación de inflación (17):
+  \begin{equation}
+    \pi_t \;=\; \beta E_t\{\pi_{t+1}\} \;-\; \lambda \,\widehat{\mu}_t.
+    \tag{17}
+  \end{equation}
+
+  \item Relación entre el \emph{markup gap} y la brecha de producto (21):
+  \begin{equation}
+    \widehat{\mu}_t
+    \;=\;
+    -\left(\sigma + \frac{\varphi+\alpha}{1-\alpha}\right)\bigl(y_t - y_t^{n}\bigr).
+    \tag{21}
+  \end{equation}
+\end{itemize}
+
+Siguiendo la convención estándar, definimos la brecha de producto
+(\emph{output gap}) como
+\[
+  \widetilde{y}_t \;\equiv\; y_t - y_t^{n}.
+\]
+
+Con esta notación, la ecuación $(21)$ se puede escribir como
+\[
+  \widehat{\mu}_t
+  \;=\;
+  -\left(\sigma + \frac{\varphi+\alpha}{1-\alpha}\right)\widetilde{y}_t.
+\]
+
+Ahora tomamos la ecuación de inflación (17) y sustituimos la expresión anterior
+para $\widehat{\mu}_t$:
+
+\begin{align*}
+  \pi_t
+  &= \beta E_t\{\pi_{t+1}\}
+     \;-\; \lambda\,\widehat{\mu}_t \\[0.2cm]
+  &= \beta E_t\{\pi_{t+1}\}
+     \;-\; \lambda
+     \Biggl[
+       -\left(\sigma + \frac{\varphi+\alpha}{1-\alpha}\right)\widetilde{y}_t
+     \Biggr].
+\end{align*}
+
+El doble signo negativo se convierte en positivo, de modo que:
+
+\begin{align*}
+  \pi_t
+  &= \beta E_t\{\pi_{t+1}\}
+     \;+\; \lambda
+     \left(\sigma + \frac{\varphi+\alpha}{1-\alpha}\right)\widetilde{y}_t.
+\end{align*}
+
+Definimos ahora el parámetro
+\[
+  \kappa \;\equiv\;
+  \lambda\left(\sigma + \frac{\varphi+\alpha}{1-\alpha}\right),
+\]
+que recoge el efecto total de la brecha de producto sobre la inflación:
+rigidez nominal ($\lambda$), elasticidad intertemporal del consumo ($\sigma$)
+y parámetros de la oferta de trabajo ($\varphi$) y de la función de producción ($\alpha$).
+
+Sustituyendo esta definición en la ecuación anterior obtenemos finalmente:
+
+\begin{equation}
+  \pi_t
+  \;=\;
+  \beta E_t\{\pi_{t+1}\}
+  \;+\;
+  \kappa\,\widetilde{y}_t,
+  \tag{22}
+\end{equation}
+que es precisamente la Curva de Phillips New Keynesiana (NKPC).
+
+
+Esta resume dos fuerzas centrales del modelo:
+
+\begin{itemize}
+  \item El término $\beta E_t\{\pi_{t+1}\}$ refleja el carácter
+        \emph{forward--looking} de la inflación: las empresas fijan precios
+        tomando en cuenta la inflación esperada futura.
+  \item El término $\kappa\,\widetilde{y}_t$ muestra que la inflación aumenta
+        cuando la producción se sitúa por encima de su nivel natural
+        ($\widetilde{y}_t>0$), porque en ese caso los costos marginales
+        son altos y las firmas desean elevar sus \emph{markups} mediante
+        aumentos de precios.
+\end{itemize}
+
+Así, combinando (17) y (21) llegamos a la forma estándar de la NKPC,
+donde la inflación se relaciona con su expectativa a un periodo hacia adelante
+y con la brecha de producto.
+
+Es asi que, ahora que se tiene la NKPC, necesitamos llegar a la curva IS para lograr el equlibrio en el modelo
+
+Partimos de la versión log–lineal de la ecuación de Euler para el consumo,
+que ya habíamos obtenido (ecuación  (13)):
+
+\begin{equation}
+  y_t
+  \;=\;
+  E_t\{y_{t+1}\}
+  \;-\;\frac{1}{\sigma}\bigl(i_t - E_t\{\pi_{t+1}\} - \rho\bigr)
+  \;+\;\frac{1}{\sigma}(1-\rho_z)\,z_t,
+  \tag{A}
+\end{equation}
+donde $z_t$ es el choque de preferencias y
+\(
+  r_t \equiv i_t - E_t\{\pi_{t+1}\}
+\)
+es la tasa de interés real ex–ante.
+
+Bajo precios flexibles, la misma ecuación de Euler debe cumplirse
+evaluada en el equilibrio natural. Denotando por $y_t^{n}$ el producto
+natural y por $r_t^n$ la tasa de interés real natural, tenemos
+
+\begin{equation}
+  y_t^{n}
+  \;=\;
+  E_t\{y_{t+1}^{n}\}
+  \;-\;\frac{1}{\sigma}\bigl(r_t^{n} - \rho\bigr)
+  \;+\;\frac{1}{\sigma}(1-\rho_z)\,z_t.
+  \tag{A$^n$}
+\end{equation}
+
+Restamos (A$^n$) de (A). En el lado izquierdo obtenemos la
+\emph{brecha de producto}:
+\[
+  y_t - y_t^{n} \;\equiv\; \widetilde{y}_t.
+\]
+En el lado derecho:
+
+\begin{align*}
+  y_t - y_t^{n}
+  &= E_t\{y_{t+1} - y_{t+1}^{n}\}
+     \;-\;\frac{1}{\sigma}\bigl(r_t - r_t^n\bigr)
+     \;+\;\frac{1}{\sigma}(1-\rho_z)z_t
+     \;-\;\frac{1}{\sigma}(1-\rho_z)z_t \\[0.2cm]
+  &= E_t\{\widetilde{y}_{t+1}\}
+     \;-\;\frac{1}{\sigma}\bigl(r_t - r_t^n\bigr).
+\end{align*}
+
+Por lo tanto,
+
+\begin{equation}
+  \widetilde{y}_t
+  \;=\;
+  E_t\{\widetilde{y}_{t+1}\}
+  \;-\;\frac{1}{\sigma}\bigl(r_t - r_t^n\bigr).
+  \label{eq:DIS_r}
+\end{equation}
+
+Usando la definición del tipo de interés real ex–ante
+\(
+  r_t = i_t - E_t\{\pi_{t+1}\},
+\)
+podemos reescribir \eqref{eq:DIS_r} como
+
+\begin{equation}
+  \widetilde{y}_t
+  \;=\;
+  -\,\frac{1}{\sigma}
+    \bigl(i_t - E_t\{\pi_{t+1}\} - r_t^n\bigr)
+  \;+\;
+  E_t\{\widetilde{y}_{t+1}\},
+  \tag{23}
+\end{equation}
+que es la ecuación IS dinámica (DIS). Que muestra que la brecha de
+producto depende negativamente de la desviación entre la tasa de interés
+real que fija la política monetaria y su nivel “natural”.
+
+Asimismo, el siguiente elementos a calcular es la tasa de interés natural, para llegar a esta, retomemos el nivel natural de producto como función de la tecnología:
+\begin{equation}
+  y_t^{n} = \psi_{ya} a_t + \psi_y,
+  \tag{20}
+\end{equation}
+donde $a_t$ sigue un proceso AR(1),
+
+\[
+  a_t = \rho_a a_{t-1} + \varepsilon_t^{a},
+  \qquad 0<\rho_a<1.
+\]
+
+Tomamos la ecuación de Euler en el equilibrio natural (A$^n$) y la
+resolvemos para la tasa real natural $r_t^n$:
+
+\begin{align*}
+  y_t^{n}
+  &= E_t\{y_{t+1}^{n}\}
+     \;-\;\frac{1}{\sigma}\bigl(r_t^{n} - \rho\bigr)
+     \;+\;\frac{1}{\sigma}(1-\rho_z)z_t \\[0.2cm]
+  \Longrightarrow\quad
+  r_t^{n} - \rho
+  &= \sigma\Bigl(E_t\{y_{t+1}^{n}\} - y_t^{n}\Bigr)
+     \;+\;(1-\rho_z)z_t,
+\end{align*}
+de donde
+
+\begin{equation}
+  r_t^n
+  \;=\;
+  \rho
+  \;+\;\sigma\Bigl(E_t\{y_{t+1}^{n}\} - y_t^{n}\Bigr)
+  \;+\;(1-\rho_z)z_t.
+  \label{eq:rn_general}
+\end{equation}
+
+Usando la forma explícita de $y_t^{n}$, tenemos
+\[
+  E_t\{y_{t+1}^{n}\}
+  = \psi_{ya} E_t\{a_{t+1}\} + \psi_y
+  = \psi_{ya}(\rho_a a_t) + \psi_y,
+\]
+mientras que
+\(
+  y_t^{n} = \psi_{ya} a_t + \psi_y.
+\)
+Por tanto:
+
+\begin{align*}
+  E_t\{y_{t+1}^{n}\} - y_t^{n}
+  &= \psi_{ya}(\rho_a a_t) + \psi_y
+     \;-\;\bigl(\psi_{ya} a_t + \psi_y\bigr) \\[0.1cm]
+  &= \psi_{ya}(\rho_a - 1)a_t
+   \;=\; - (1-\rho_a)\psi_{ya} a_t.
+\end{align*}
+
+Sustituyendo en \eqref{eq:rn_general} obtenemos:
+
+\begin{equation}
+  r_t^{n}
+  \;=\;
+  \rho
+  \;-\;\sigma(1-\rho_a)\psi_{ya} a_t
+  \;+\;(1-\rho_z)z_t,
+  \tag{24}
+\end{equation}
+la tasa de interés real natural. El primer componente recoge la tasa de descuento subjetiva del hogar, 
+el segundo describe de qué manera los cambios en la tecnología modifican 
+el nivel de producto natural, y el tercero incorpora el impacto directo 
+del shock de preferencias $z_t$:
+
+
+Por último, para llegar al equlibrio, tomemoss la ecuación IS dinámica (23),
+
+\[
+  \widetilde{y}_t
+  =
+  -\,\frac{1}{\sigma}\bigl(r_t - r_t^n\bigr)
+  + E_t\{\widetilde{y}_{t+1}\},
+\]
+y la iteramos hacia adelante. Primero escribimos la misma ecuación en
+$t+1$:
+
+\[
+  \widetilde{y}_{t+1}
+  =
+  -\,\frac{1}{\sigma}\bigl(r_{t+1} - r_{t+1}^n\bigr)
+  + E_{t+1}\{\widetilde{y}_{t+2}\}.
+\]
+
+Tomando expectativas condicionales en $t$:
+
+\[
+  E_t\{\widetilde{y}_{t+1}\}
+  =
+  -\,\frac{1}{\sigma} E_t\bigl(r_{t+1} - r_{t+1}^n\bigr)
+  + E_t\{\widetilde{y}_{t+2}\}.
+\]
+
+Sustituimos esta expresión en la ecuación original:
+
+\begin{align*}
+  \widetilde{y}_t
+  &= -\,\frac{1}{\sigma}\bigl(r_t - r_t^n\bigr)
+     + E_t\{\widetilde{y}_{t+1}\} \\[0.1cm]
+  &= -\,\frac{1}{\sigma}\bigl(r_t - r_t^n\bigr)
+     -\,\frac{1}{\sigma} E_t\bigl(r_{t+1} - r_{t+1}^n\bigr)
+     + E_t\{\widetilde{y}_{t+2}\}.
+\end{align*}
+
+Repitiendo el procedimiento una y otra vez, después de $T$ iteraciones
+obtenemos
+
+\[
+  \widetilde{y}_t
+  =
+  -\,\frac{1}{\sigma}
+  \sum_{k=0}^{T}
+    E_t\bigl(r_{t+k} - r_{t+k}^n\bigr)
+  + E_t\{\widetilde{y}_{t+T+1}\}.
+\]
+
+Si asumimos, como hace Galí, que la brecha de producto converge a cero
+en el límite lejano,
+
+\[
+  \lim_{T\to\infty} E_t\{\widetilde{y}_{t+T+1}\} = 0,
+\]
+entonces, tomando el límite cuando $T\to\infty$, obtenemos la solución
+hacia adelante (forward looking):
+
+\begin{equation}
+  \widetilde{y}_t
+  =
+  -\,\frac{1}{\sigma}
+   \sum_{k=0}^{\infty}
+     E_t\bigl(r_{t+k} - r_{t+k}^n\bigr),
+  \tag{25}
+\end{equation}
+
+donde $r_t \equiv i_t - E_t\{\pi_{t+1}\}$ representa el rendimiento real esperado 
+de un bono a un periodo, es decir, la tasa de interés real. Esta relación muestra 
+claramente que la brecha del producto es mayor cuando la tasa real vigente y 
+esperada se sitúa por debajo de su nivel natural, y se reduce en la medida en que 
+estas se desvían positivamente de dicho valor.
+
+Las ecuaciones (22) y (23), junto con la trayectoria de equilibrio para la tasa 
+natural $r_t^{n}$ (descrita en la ecuación (24) bajo los supuestos establecidos), 
+forman el componente \textit{monopolístico} del modelo NK estándar. Su estructura 
+es directa: la curva de Phillips Nueva Keynesiana (NKPC) determina la inflación a 
+partir de la brecha del producto, mientras que la ecuación DIS fija la brecha del 
+producto en función de la tasa real efectiva y de la tasa natural —considerada 
+exógena—, siendo la primera dependiente de la tasa nominal y de la inflación 
+esperada.
+
+Para completar el sistema, es necesario añadir una regla que especifique la 
+dinámica temporal de la tasa nominal $i_t$, lo que equivale a definir el 
+comportamiento de la autoridad monetaria. Con ello queda en evidencia que, a 
+diferencia del marco clásico tratado en el capítulo 2, la existencia de rigideces 
+en precios impide que el sendero de equilibrio de las variables reales pueda 
+desvincularse de la política monetaria. En síntesis, la política monetaria deja 
+de ser neutral en este entorno.
+
+\noindent\textbf{Conclusión e interpretación económica: Equilibrio}\\[4pt]
+La sección de equilibrio integra los elementos centrales del modelo —decisiones 
+del hogar, fijación de precios y comportamiento del mercado de bienes— para 
+describir cómo se determina conjuntamente el nivel de producción y la inflación 
+en presencia de rigideces nominales. En este entorno, la brecha del producto y 
+la dinámica inflacionaria no surgen de manera autónoma, sino que dependen tanto 
+de la tasa de interés real como de la tasa natural de equilibrio. Así, el 
+resultado fundamental es que la trayectoria macroeconómica está condicionada 
+por la política monetaria: cuando la tasa real se desvía de su nivel natural, 
+el producto se aleja de su nivel potencial y aparecen presiones inflacionarias 
+o desinflacionarias. De este modo, el equilibrio describe cómo los shocks y las 
+decisiones de política se transmiten al resto de la economía a través de precios, 
+producción y expectativas.
+
+\section{Reflexiones finales}
+
+El desarrollo completo del trabajo expuesto permite observar una evolución lógica 
+en la construcción del marco macroeconómico moderno. Se parte del modelo clásico, 
+donde la flexibilidad de precios y salarios asegura neutralidad monetaria y 
+las fluctuaciones reales se explican exclusivamente mediante shocks tecnológicos 
+o preferencias. Bajo ese entorno, la actividad económica es independiente de la 
+política monetaria y el nivel de precios queda determinado sin ambigüedad por 
+mercados plenamente competitivos.  
+
+Sin embargo, la evidencia empírica y la forma en que operan los bancos centrales 
+en la realidad motivan una extensión teórica: incorporar rigideces nominales, 
+márgenes monopolísticos y optimización dinámica bajo expectativas racionales. 
+De esta transición surge el modelo Nuevo Keynesiano, que mantiene la estructura 
+DSGE del enfoque clásico pero modifica su capacidad explicativa al introducir la 
+fijación escalonada de precios. El resultado es crucial: la política monetaria deja 
+de ser neutral en el corto plazo y la inflación adquiere una dinámica persistente, 
+dependiente tanto de expectativas como del grado en que las firmas actualizan sus 
+precios.  
+
+Los hogares determinan consumo, ahorro y oferta laboral a partir de una ecuación 
+de Euler y una condición intratemporal que iguala salario real con tasa marginal 
+de sustitución. Las empresas fijan precios considerando su costo marginal presente 
+y futuro, sabiendo que sólo un subconjunto puede reajustar cada periodo. Finalmente, 
+el equilibrio agregado vincula producción, inflación y tasa de interés a través del 
+bloque \textit{monopolístico} del modelo, donde la Curva de Phillips NK y la ecuación 
+DIS determinan conjuntamente la brecha del producto y la evolución de los precios.  
+
+El último paso conceptual consiste en cerrar la economía especificando una regla 
+monetaria. A diferencia del esquema clásico, aquí la trayectoria de la tasa nominal 
+determina el comportamiento real de la economía, su sensibilidad a shocks y la forma 
+en que se transmite la política. Con ello se revela el mensaje final del documento:  
+los ciclos económicos no son mecánicamente eficientes, los precios no responden 
+instantáneamente y la política monetaria tiene la capacidad —y la responsabilidad— 
+de estabilizar la economía frente a perturbaciones internas y externas.  
+
+En conjunto, el análisis une teoría, microfundamentos y evidencia histórica para 
+mostrar por qué el modelo Nuevo Keynesiano constituye hoy el núcleo de la 
+macroeconomía moderna y la base operativa de la política monetaria en la mayoría 
+de bancos centrales.  
+
+
+\end{document}
+
+\end{document}
